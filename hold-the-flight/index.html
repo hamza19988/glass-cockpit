@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hold the Flight · Help People Understand</title>
-<meta name="claude:search" content="Project page for Hold the Flight, an open-source airport operations dashboard that shows how an airline decides how long to hold a departing flight for late connecting passengers. White product landing page with a live embedded 3D dashboard, the decision in numbers, the four views, how the model works and steps to fork and deploy. Day 1 of an open-source learning series.">
-<meta name="description" content="Should the plane wait? An open-source 3D airport dashboard built around one airline decision. Day 01 of Help People Understand.">
+<title>Hold the Flight · Glass Cockpit</title>
+<meta name="claude:search" content="Project page for Hold the Flight, an open-source airport operations dashboard that shows how an airline decides how long to hold a departing flight for late connecting passengers. White product landing page with a live embedded 3D dashboard, the decision in numbers, the four views, how the model works and steps to fork and deploy. Day 1 of the Glass Cockpit open-source series, with an AI copilot section.">
+<meta name="description" content="Should the plane wait? An open-source 3D airport dashboard built around one airline decision. Day 01 of Glass Cockpit.">
 <meta property="og:title" content="Hold the Flight: should the plane wait?">
-<meta property="og:description" content="An open-source 3D airport dashboard built around one airline decision. Day 01 of Help People Understand.">
+<meta property="og:description" content="An open-source 3D airport dashboard built around one airline decision. Day 01 of Glass Cockpit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -42,10 +42,11 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
   <div class="wrap">
     <a class="logo" href="#top">
       <svg width="30" height="30" viewBox="0 0 38 38" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b5b5c"/><stop offset=".55" stop-color="#1d8f87"/><stop offset="1" stop-color="#ff8a6e"/></linearGradient></defs><circle cx="19" cy="19" r="17" fill="none" stroke="url(#lg)" stroke-width="3"/><circle cx="19" cy="19" r="6" fill="url(#lg)"/><g stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"><path d="M19 13V5M19 25v8M13.8 16 6.9 12M24.2 22l6.9 4M13.8 22l-6.9 4M24.2 16l6.9-4"/></g></svg>
-      Help People Understand
+      Glass Cockpit
     </a>
     <nav aria-label="Page">
       <a href="#demo">Live demo</a>
+      <a href="#ai">AI Copilot</a>
       <a href="#views">What's inside</a>
       <a href="#how">How it decides</a>
       <a href="#fork">Fork it</a>
@@ -72,7 +73,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 </style>
 <section class="hero" id="top">
   <div class="wrap">
-    <span class="day"><b></b>Day 01 · open source · fictional data</span>
+    <span class="day"><b></b>Glass Cockpit · Day 01 · open source</span>
     <h1>Should the plane <span class="grad">wait?</span></h1>
     <p>A full airport operations dashboard built around one decision. 38 passengers are running late for flight ZF 322 to Lisbon. Hold it, and for how long? Drag the slider, watch them run for the gate, and see why <b style="color:var(--ink)">15 minutes</b> is the cheapest answer.</p>
     <div class="ctas">
@@ -82,7 +83,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
     <p class="note">Zafira Air and Al Rimal International are made up. The maths is real.</p>
   </div>
   <div class="frame" id="demo">
-    <div class="win"><div class="bar"><i></i><i></i><i></i><span>hold-the-flight · Operations</span></div><iframe src="app/index.html#operations" title="Hold the Flight live dashboard" loading="eager"></iframe></div>
+    <div class="win"><div class="bar"><i></i><i></i><i></i><span>glass-cockpit · hold-the-flight · Operations</span></div><iframe src="app/index.html#operations" title="Hold the Flight live dashboard" loading="eager"></iframe></div>
   </div>
 </section>
 
@@ -117,9 +118,57 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .vw p{margin:8px 0 14px;font-size:15.5px;color:var(--mute)}
 .vw span{margin-top:auto;font-weight:700;font-size:14.5px;color:var(--teal)}
 </style>
+<style>
+.ai{background:#0d1f21;color:#eaf2f0;position:relative;overflow:hidden}
+.ai::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 360px at 85% 10%,rgb(255 107 74/.18),transparent 70%),radial-gradient(700px 400px at 10% 90%,rgb(19 163 154/.2),transparent 70%)}
+.ai .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px;align-items:center}
+@media(max-width:940px){.ai .wrap{grid-template-columns:minmax(0,1fr)}}
+.ai .tag{display:inline-flex;gap:8px;align-items:center;font:600 12.5px "JetBrains Mono";padding:6px 12px;border-radius:999px;background:rgb(255 255 255/.08);color:#cfe5e1;margin-bottom:18px}
+.ai h2{color:#fff}
+.ai .lede{color:#b9cdc9}
+.ai3{display:grid;gap:12px;margin-top:26px}
+.ai3 div{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;align-items:start;background:rgb(255 255 255/.05);border:1px solid rgb(255 255 255/.08);border-radius:16px;padding:14px 16px}
+.ai3 i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--grad);font-style:normal;font-weight:800;color:#fff}
+.ai3 b{display:block;color:#fff;font-size:16px}
+.ai3 span{font-size:14.5px;color:#b9cdc9}
+.apibox{margin-top:16px;border:1px dashed rgb(255 138 110/.6);border-radius:16px;padding:14px 16px;font-size:14.5px;color:#d7e6e3}
+.apibox b{color:#ffb39f}
+.apibox code{color:#fff;background:rgb(255 255 255/.08);padding:1px 6px;border-radius:5px}
+.netcard{background:rgb(255 255 255/.03);border:1px solid rgb(255 255 255/.1);border-radius:22px;padding:14px}
+#netL{width:100%;height:auto;display:block}
+#netL .e{fill:none;stroke:rgb(185 217 213/.28);stroke-width:1.2}
+#netL .p{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:6 160;animation:flow 2.6s linear infinite}
+@keyframes flow{from{stroke-dashoffset:166}to{stroke-dashoffset:0}}
+#netL .n{fill:#0d1f21;stroke-width:2}
+#netL text{font:600 11px Manrope;fill:#d7e6e3}
+#netL .s{font:10px "JetBrains Mono";fill:#86a3a0}
+#netL .sp{animation:spawn 4s ease-in-out infinite}
+@keyframes spawn{0%,8%{opacity:0;transform:scale(.4)}22%,86%{opacity:1;transform:none}100%{opacity:0;transform:scale(.4)}}
+.ai .btn.alt{background:transparent;color:#fff;border-color:rgb(255 255 255/.25)}
+</style>
+<section class="sec ai" id="ai">
+  <div class="wrap">
+    <div>
+      <span class="tag">✦ NEW · AI COPILOT</span>
+      <h2>An AI copilot that spawns its own team</h2>
+      <p class="lede">Ask one question: should ZF 322 wait? An orchestrator agent reads the airport's data feeds, spawns specialist agents for connections, delay, cost, slots, passenger comms and monitoring, and those spawn their own sub-agents. A synthesizer turns every finding into one recommendation you can approve.</p>
+      <div class="ai3">
+        <div><i>R</i><p style="margin:0"><b>Recommends</b><span>Hold 15 minutes: 37 of 38 connect, €9,865 cheaper than closing on time, with the options it compared.</span></p></div>
+        <div><i>E</i><p style="margin:0"><b>Explains</b><span>Every agent writes what it found to a live trace, so the duty manager can see why before approving.</span></p></div>
+        <div><i>F</i><p style="margin:0"><b>Follows</b><span>A monitor agent watches the plan minute by minute: landings, the last passenger at the gate, door close, pushback.</span></p></div>
+      </div>
+      <div class="apibox"><b>This part needs an API.</b> On this page the agents run in demo mode, on the same model as the dashboard, so the numbers are exact but no AI is called. Deploy on Vercel and add <code>ANTHROPIC_API_KEY</code>, and the included <code>api/recommend.js</code> runs the same network with real Claude calls. For a real airport you'd also connect live flight-ops and passenger feeds.</div>
+      <div class="ctas" style="justify-content:flex-start;margin-top:22px"><a class="btn main" href="app/index.html#copilot">Open the AI Copilot →</a><a class="btn alt" href="#fork">How to connect the API</a></div>
+    </div>
+    <div class="netcard">
+      <svg id="netL" viewBox="0 0 560 420" role="img" aria-label="Diagram: data feeds flow into an orchestrator agent, which spawns specialist agents and sub-agents that feed a decision"></svg>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="views">
   <div class="wrap">
-    <h2>Four views, one source of truth</h2>
+    <h2>Four dashboard views, one source of truth</h2>
     <p class="lede">Everything you'd expect from an airline ops control screen, and every number comes from one model reading one data file.</p>
     <div class="views">
       <a class="vw" href="app/index.html#operations">
@@ -190,14 +239,15 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
       <ol>
         <li><b>Clone the repo</b> and run any static server.</li>
         <li><b>Edit <code>app/data.js</code></b>: flights, stands, passengers, costs, airline colours, history settings.</li>
-        <li><b>Deploy on Vercel</b>: import the repo at vercel.com/new and press Deploy. Netlify or GitHub Pages work too.</li>
+        <li><b>Deploy on Vercel</b>: import the repo at vercel.com/new and press Deploy. Netlify or GitHub Pages work too, without the AI function.</li>
+        <li><b>Turn on live AI agents</b>: in Vercel → Settings → Environment Variables add <code>ANTHROPIC_API_KEY</code>. The included <code>api/recommend.js</code> then runs the copilot's agent network with the Claude API. The key never reaches the browser.</li>
       </ol>
     </div>
     <div>
       <div class="code"><button class="copy" id="copy">Copy</button><pre id="cmd">git clone <span class="ghText">REPO_URL</span>
 cd help-people-understand
 npx serve .</pre></div>
-      <div class="tree"><b>hold-the-flight/</b><br>index.html       this page<br>app/index.html   the dashboard<br>app/data.js      every number starts here<br>app/model.js     decision maths + 4-week history<br>app/scene.js     the 3D airport<br>app/app.js       views, charts, controls</div>
+      <div class="tree"><b>hold-the-flight/</b><br>index.html       this page<br>app/index.html   the dashboard<br>app/data.js      every number starts here<br>app/model.js     decision maths + 4-week history<br>app/scene.js     the 3D airport<br>app/copilot.js   AI Copilot: agent network<br>app/app.js       views, charts, controls<br><b>api/recommend.js</b> live agents (Claude API)</div>
     </div>
   </div>
 </section>
@@ -214,8 +264,8 @@ npx serve .</pre></div>
 </style>
 <section class="sec series">
   <div class="wrap">
-    <h2>Help People Understand</h2>
-    <p class="lede">One project a day. Take a dashboard or idea worth learning from, rebuild it in the open, explain how it works, and hand over the code so anyone can build on it.</p>
+    <h2>Glass Cockpit</h2>
+    <p class="lede">Every instrument in view. One project a day. Take a dashboard or idea worth learning from, rebuild it in the open, explain how it works, and hand over the code so anyone can build on it.</p>
     <div class="days">
       <div class="now"><b>DAY 01 · LIVE</b><h3>Hold the Flight</h3><p>Airline ops: when should a plane wait for late passengers?</p></div>
       <div><b>DAY 02</b><h3>Coming next</h3><p>Follow on LinkedIn to see tomorrow's project first.</p></div>
@@ -263,6 +313,35 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:600}
   const costs = [[0, 11900, 3], [5, 10625, 8], [10, 4650, 27], [15, 2035, 37], [20, 2720, 38], [25, 3925, 38], [30, 5250, 38]];
   document.getElementById("rows").innerHTML = costs.map(([m, c, k]) =>
     `<div class="row${m === 15 ? " best" : ""}"><span>${m ? m + " min" : "No hold"}</span><div class="t"><i style="width:${(c / 11900) * 100}%"></i></div><span>€${c.toLocaleString("en-US")} · ${k}/38</span></div>`).join("");
+
+  // AI section: neural-style agent network with spawning nodes and flowing pulses
+  {
+    const svg = document.getElementById("netL");
+    const col = { in: 112, or: 226, sp: 350, sb: 450, de: 522 };
+    const N = [];
+    ["Flight ops", "Passengers", "Positions", "Rotations", "Costs"].forEach((t, i) => N.push({ id: "i" + i, x: col.in, y: 50 + i * 75, r: 9, c: "#86a3a0", t, side: "l" }));
+    N.push({ id: "o", x: col.or, y: 200, r: 22, c: "#13a39a", t: "Orchestrator", side: "b" });
+    const sp = [["Connections", "#13a39a"], ["Delay", "#1d8f87"], ["Cost", "#e6b35a"], ["Slot & ATC", "#37a0d6"], ["Comms", "#ff8a6e"], ["Monitor", "#ff6b4a"]];
+    sp.forEach(([t, c], i) => N.push({ id: "s" + i, x: col.sp, y: 40 + i * 64, r: 13, c, t, side: "t", spawn: i }));
+    for (let k = 0; k < 8; k++) N.push({ id: "b" + k, x: col.sb, y: 30 + k * 27, r: 6, c: ["#13a39a", "#13a39a", "#13a39a", "#1d8f87", "#1d8f87", "#1d8f87", "#e6b35a", "#e6b35a"][k], spawn: 6 + k, parent: k < 3 ? "s0" : k < 6 ? "s1" : "s2" });
+    N.push({ id: "d", x: col.de, y: 200, r: 22, c: "#ff6b4a", t: "Decision", side: "b" });
+    const by = Object.fromEntries(N.map((n) => [n.id, n]));
+    const E = [];
+    for (let i = 0; i < 5; i++) E.push(["i" + i, "o"]);
+    for (let i = 0; i < 6; i++) E.push(["o", "s" + i]);
+    for (let k = 0; k < 8; k++) { E.push([by["b" + k].parent, "b" + k]); E.push(["b" + k, "d"]); }
+    for (let i = 3; i < 6; i++) E.push(["s" + i, "d"]);
+    const path = (a, b) => { const dx = (b.x - a.x) / 2; return `M${a.x} ${a.y}C${a.x + dx} ${a.y} ${b.x - dx} ${b.y} ${b.x} ${b.y}`; };
+    let g = `<defs><linearGradient id="ng" x1="0" x2="1"><stop offset="0" stop-color="#13a39a"/><stop offset="1" stop-color="#ff8a6e"/></linearGradient></defs>`;
+    E.forEach(([a, b]) => (g += `<path class="e" d="${path(by[a], by[b])}"/>`));
+    E.forEach(([a, b], i) => (g += `<path class="p" d="${path(by[a], by[b])}" stroke="url(#ng)" style="animation-delay:${(i * 0.37) % 2.6}s"/>`));
+    N.forEach((n) => {
+      const lab = !n.t ? "" : n.side === "l" ? `<text x="${-n.r - 8}" y="4" text-anchor="end" class="s">${n.t}</text>` : n.side === "t" ? `<text y="${-n.r - 7}" text-anchor="middle">${n.t}</text>` : `<text y="${n.r + 18}" text-anchor="middle">${n.t}</text>`;
+      g += `<g transform="translate(${n.x} ${n.y})"><g class="${n.spawn != null ? "sp" : ""}" style="${n.spawn != null ? `animation-delay:${n.spawn * 0.12}s` : ""}"><circle class="n" r="${n.r}" stroke="${n.c}"${n.id === "o" || n.id === "d" ? ` fill="${n.c}" fill-opacity=".18"` : ""}/>${lab}</g></g>`;
+    });
+    g += `<text x="${col.in}" y="410" text-anchor="middle" class="s">DATA</text><text x="${col.or}" y="410" text-anchor="middle" class="s">ORCHESTRATOR</text><text x="${col.sp + 20}" y="410" text-anchor="middle" class="s">AGENTS · SUB-AGENTS</text><text x="${col.de}" y="410" text-anchor="middle" class="s">DECISION</text>`;
+    svg.innerHTML = g;
+  }
 
   const copy = document.getElementById("copy");
   copy.addEventListener("click", async () => {

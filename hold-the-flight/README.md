@@ -1,6 +1,6 @@
 # Hold the Flight
 
-**Day 01 of Help People Understand.** An open-source 3D explainer of one airline decision: hold the flight, or let 38 connecting passengers miss it?
+**Day 01 of Glass Cockpit.** An open-source 3D explainer of one airline decision: hold the flight, or let 38 connecting passengers miss it?
 
 ![Fictional data](https://img.shields.io/badge/data-fictional-ff6b4a) ![No build step](https://img.shields.io/badge/build-none-0b5b5c) ![MIT](https://img.shields.io/badge/license-MIT-0b5b5c)
 
@@ -14,6 +14,7 @@ Flight **ZF 322** to Lisbon is about to close its door at gate B33. Three late i
 
 ## What's in the dashboard
 
+- **AI Copilot**: an animated agent network. An orchestrator reads five data feeds and spawns six specialist agents (connections, delay propagation, cost, slot & ATC, passenger comms, monitor), which spawn eight sub-agents. A synthesizer merges their findings into one recommendation with the options compared and actions to approve. A live trace shows what each agent found, and follow mode watches the plan minute by minute. **Demo mode runs in the browser on model.js; live mode needs the Claude API (see below).**
 - **Operations**: an orbitable 3D hub airport (ring terminal, six satellites, jet bridges, runways, taxiing traffic) with KPI cards, satellite badges, 38 passengers walking to gate B33, a boarding-pass decision panel (hold slider, cost curve, one barcode bar per passenger), a connection chart, a knock-on delay chart and a split-flap departures board. 3D / Top / Satellite camera, Play the plan and a time scrubber.
 - **Overview**: a top-down airside map plus four weeks of on-time, missed connections, stands, departures, transfers and a satellite-to-satellite matrix. Filter by period and airline.
 - **Analytics**: where delay comes from and how it fades rotation by rotation, transfer arcs and delay columns drawn in 3D, an on-time heatmap by satellite and hour, and every past hold with its sweet spot.
@@ -52,13 +53,23 @@ Open `app/data.js` and change the flights, passengers, satellites, costs or airl
 | `app/data.js` | Every number starts here |
 | `app/model.js` | Decision maths + seeded 4-week history (also runs in Node) |
 | `app/scene.js` | The 3D airport (Three.js) |
+| `app/copilot.js` | AI Copilot: agent network, recommendation, follow mode |
 | `app/app.js` | Views, charts and controls |
+| `../api/recommend.js` | Live agents on the server (Claude API) |
 
 Check the maths in Node:
 
 ```bash
 node -e 'global.window={};require("./app/data.js");const M=require("./app/model.js");console.log(M.best(window.HPU_DATA))'
 ```
+
+## The AI Copilot needs an API for live agents
+
+In demo mode every agent finding is computed from `model.js`, so the numbers are exact but no AI model is called. To run real agents:
+
+1. Deploy on Vercel and add `ANTHROPIC_API_KEY` in Settings → Environment Variables. The key stays on the server.
+2. `api/recommend.js` then runs: orchestrator call → specialist calls in parallel → synthesizer call, over the scenario the page sends.
+3. For a real airport, replace `data.js` with live feeds (flight ops, passenger connections, positions, crew rotations, ATC slots) and send events (webhook or WebSocket) so the monitor agent re-plans on its own.
 
 ## Deploy on Vercel
 
