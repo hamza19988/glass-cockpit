@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argus AIV · The forklift that sees people coming</title>
+<meta name="claude:search" content="Product page for Argus, a concept autonomous industrial vehicle (AI forklift) with a perception dome that detects people, forklifts and pallets, predicts where people will walk and adapts its speed. White product landing page with an embedded live 3D digital twin, a same-versus-different comparison with classic AGVs, results computed live from a simulator, a neural network diagram, privacy and FAQ. Day 2 of the Glass Cockpit series.">
+<meta name="description" content="Argus is a concept AI forklift that sees people, predicts where they will walk and adapts its speed. Live 3D digital twin, free source code.">
+<meta property="og:title" content="Argus AIV: the forklift that sees people coming">
+<meta property="og:description" content="A concept AI forklift with human detection, intent prediction and a live 3D digital twin. Glass Cockpit, Day 02.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#f5f6f8;--ink:#0b0d10;--mute:#5b6573;--line:#e8ebef;--orange:#ff6a1a;--pink:#ff2d55;--cyan:#06b6d4;--green:#16a34a;--grad:linear-gradient(110deg,#ff6a1a,#ff2d55);--shadow:0 1px 2px rgb(11 13 16/.05),0 14px 40px rgb(11 13 16/.08)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.06;letter-spacing:-.025em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:15.5px;text-decoration:none;border:1.5px solid transparent;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.main{background:var(--grad);color:#fff;box-shadow:0 12px 30px rgb(255 45 85/.28)}
+.btn.alt{background:#fff;border-color:var(--line)}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 12.5px "JetBrains Mono";letter-spacing:.04em;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:#fff}
+.eyebrow b{width:8px;height:8px;border-radius:50%;background:var(--grad)}
+.mono{font-family:"JetBrains Mono",monospace}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgb(255 255 255/.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px Sora;letter-spacing:.16em}
+.nav nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-inline-start:auto;font-size:14.5px;font-weight:600;color:var(--mute)}
+.nav nav a{text-decoration:none;padding:8px 0}
+.nav nav a:hover{color:var(--ink)}
+.nav .btn{min-height:40px;padding:8px 16px;font-size:14px}
+@media(max-width:900px){.nav nav{display:none}.nav .btn{margin-inline-start:auto}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="ag" x1="0" x2="1"><stop offset="0" stop-color="#ff6a1a"/><stop offset="1" stop-color="#ff2d55"/></linearGradient></defs><path d="M2 16C6 8 11 5 16 5s10 3 14 11c-4 8-9 11-14 11S6 24 2 16Z" fill="none" stroke="url(#ag)" stroke-width="2.4"/><circle cx="16" cy="16" r="5.5" fill="url(#ag)"/><circle cx="16" cy="16" r="2" fill="#fff"/></svg>ARGUS</a>
+    <nav aria-label="Page">
+      <a href="#demo">Live demo</a><a href="#how">How it sees</a><a href="#diff">What's different</a><a href="#results">Results</a><a href="#neural">Neural stack</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn main li" href="#">Ask for the source code</a>
+  </div>
+</header>
+
+<style>
+.hero{padding:70px 0 30px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-200px -100px auto;height:620px;background:radial-gradient(600px 300px at 78% 30%,rgb(255 106 26/.12),transparent 70%),radial-gradient(520px 280px at 20% 20%,rgb(6 182 212/.1),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:46px;align-items:center}
+@media(max-width:980px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(44px,6.2vw,80px);font-weight:800;margin:22px 0 0}
+.hero p.lede{font-size:19.5px;color:var(--mute);max-width:56ch;margin:22px 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:#fff;box-shadow:var(--shadow)}
+.chip b{display:block;font:700 22px Sora;letter-spacing:-.02em}
+.chip span{font-size:12.5px;color:var(--mute)}
+.chip.load b{color:#cbd2da}
+.eye{position:relative;aspect-ratio:1;max-width:520px;margin-inline:auto;width:100%}
+.eye svg{width:100%;height:100%;display:block;overflow:visible}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><b></b>GLASS COCKPIT · DAY 02 · CONCEPT AIV</span>
+      <h1>The forklift that <span class="grad">sees people coming.</span></h1>
+      <p class="lede">Argus is an autonomous industrial vehicle with an AI perception dome. It recognises people, forklifts and pallets, predicts where each person will walk in the next three seconds, and adapts its speed, instead of stopping for everything it can't understand.</p>
+      <div class="ctas"><a class="btn main" href="demo/index.html">Launch the live demo →</a><a class="btn alt li" href="#">Ask for the source code, free</a></div>
+      <div class="chips" id="heroChips">
+        <div class="chip load"><b>…</b><span>pallets per hour vs AGV</span></div>
+        <div class="chip load"><b>…</b><span>needless stops</span></div>
+        <div class="chip load"><b>…</b><span>time people wait for it</span></div>
+      </div>
+    </div>
+    <div class="eye" aria-hidden="true">
+      <svg viewBox="0 0 520 520" id="eyeSvg"></svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.demo{padding:20px 0 70px}
+.win{border-radius:24px;background:#0b0d10;box-shadow:0 50px 120px rgb(11 13 16/.28),0 0 0 1px rgb(11 13 16/.08);overflow:hidden;max-width:1400px;margin:0 auto}
+.win .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#121519;border-bottom:1px solid rgb(255 255 255/.06)}
+.win .bar i{width:11px;height:11px;border-radius:50%;background:#2b3038}
+.win .bar span{margin-inline-start:10px;font:12px "JetBrains Mono";color:#7d8896}
+.win .bar a{margin-inline-start:auto;font:600 12.5px Inter;color:#fff;text-decoration:none;background:rgb(255 255 255/.08);padding:6px 12px;border-radius:999px}
+.win iframe{display:block;width:100%;height:min(82vh,860px);min-height:560px;border:0}
+.demo .cap{text-align:center;color:var(--mute);font-size:14.5px;margin-top:16px}
+</style>
+<section class="demo" id="demo">
+  <div class="wrap" style="max-width:1440px">
+    <div class="win"><div class="bar"><i></i><i></i><i></i><span>argus · live digital twin</span><a href="demo/index.html">Open full screen ↗</a></div><iframe src="demo/index.html" title="Argus live 3D digital twin" loading="lazy" allow="fullscreen"></iframe></div>
+    <p class="cap">Drop a person in front of it, switch to the classic AGV, or look through its dome camera. Fictional warehouse and data.</p>
+  </div>
+</section>
+
+<style>
+.det{padding:10px 0 60px}
+.det h2{font-size:clamp(28px,3.4vw,40px);text-align:center}
+.det .row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:30px}
+@media(max-width:980px){.det .row{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.det .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.det .row div{border:1px solid var(--line);border-radius:18px;padding:18px 12px;text-align:center;font-size:13.5px;font-weight:600;background:#fff;transition:transform .2s,box-shadow .2s}
+.det .row div:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.det svg{width:40px;height:40px;display:block;margin:0 auto 10px}
+</style>
+<section class="det" aria-labelledby="detH">
+  <div class="wrap">
+    <h2 id="detH">One dome. Everything that shares the floor.</h2>
+    <div class="row">
+      <div><svg viewBox="0 0 40 40"><circle cx="20" cy="9" r="4.5" fill="#ff2d55"/><path d="M20 14v12M20 18l-7 5M20 18l7 5M20 26l-5 9M20 26l5 9" stroke="#ff2d55" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>People and pose</div>
+      <div><svg viewBox="0 0 40 40"><rect x="5" y="16" width="20" height="12" rx="2" fill="#a78bfa"/><path d="M25 8v22M25 28h10" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/><circle cx="10" cy="31" r="3" fill="#0b0d10"/><circle cx="21" cy="31" r="3" fill="#0b0d10"/></svg>Forklifts</div>
+      <div><svg viewBox="0 0 40 40"><rect x="6" y="14" width="22" height="13" rx="3" fill="#ff6a1a"/><circle cx="12" cy="21" r="5" fill="#06b6d4"/><path d="M28 18h7v9h-7" fill="none" stroke="#ff6a1a" stroke-width="2.6"/></svg>Other vehicles</div>
+      <div><svg viewBox="0 0 40 40"><rect x="7" y="9" width="26" height="16" rx="2" fill="#c69c6d"/><path d="M5 28h30M8 28v5M20 28v5M32 28v5" stroke="#8a6a45" stroke-width="3"/></svg>Pallets and pose</div>
+      <div><svg viewBox="0 0 40 40"><g fill="#0b0d10"><rect x="6" y="8" width="5" height="24" rx="1"/><rect x="15" y="8" width="5" height="24" rx="1"/><rect x="24" y="8" width="5" height="24" rx="1"/></g><rect x="33" y="8" width="3" height="24" fill="#fbbf24"/></svg>Crossings</div>
+      <div><svg viewBox="0 0 40 40"><path d="M5 8v26M35 8v26M5 12h30M5 30h30" stroke="#fbbf24" stroke-width="3"/><path d="M5 12l30 18M35 12 5 30M20 12v18" stroke="#fbbf24" stroke-width="1.4"/></svg>Barriers</div>
+      <div><svg viewBox="0 0 40 40"><path d="M4 32h32" stroke="#0b0d10" stroke-width="2.6"/><rect x="10" y="24" width="8" height="8" fill="#16a34a"/><path d="M8 8h24" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/></svg>Floor and overhead</div>
+      <div><svg viewBox="0 0 40 40"><path d="M20 4 36 32H4Z" fill="#fbbf24" stroke="#0b0d10" stroke-width="2" stroke-linejoin="round"/><path d="M20 14v9" stroke="#0b0d10" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="27.5" r="1.8" fill="#0b0d10"/></svg>Signs</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.how{background:var(--soft);padding:80px 0}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+@media(max-width:860px){.sec-h{grid-template-columns:minmax(0,1fr)}}
+.sec-h h2{font-size:clamp(32px,4.2vw,52px)}
+.sec-h p{color:var(--mute);font-size:18px;margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:#fff;border-radius:22px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.step .n{font:600 12px "JetBrains Mono";color:var(--mute)}
+.step h3{font-size:26px;margin:6px 0 8px}
+.step p{margin:0;color:var(--mute);font-size:15.5px}
+.step svg{width:100%;height:auto;margin:16px 0 4px;border-radius:14px;background:#0b0d10}
+</style>
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="sec-h"><h2>From seeing to deciding, ten times a second</h2><p>Classic AGVs only know that something is inside a rectangle. Argus works out what it is, where it's going and whether it matters.</p></div>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><h3>See</h3><p>Four cameras and depth in a dome on the mast see 360° out to 16 m, above the pallet and around the load.</p>
+        <svg viewBox="0 0 240 150"><circle cx="120" cy="80" r="62" fill="none" stroke="#06b6d4" stroke-opacity=".3"/><circle cx="120" cy="80" r="40" fill="none" stroke="#06b6d4" stroke-opacity=".2"/><path d="M120 80 L182 80 A62 62 0 0 0 164 36 Z" fill="#06b6d4" fill-opacity=".25"><animateTransform attributeName="transform" type="rotate" from="0 120 80" to="360 120 80" dur="3s" repeatCount="indefinite"/></path><rect x="108" y="70" width="24" height="20" rx="3" fill="#ff6a1a"/><circle cx="120" cy="76" r="5" fill="#06b6d4"/><circle cx="176" cy="54" r="4" fill="#ff2d55"/><circle cx="74" cy="112" r="4" fill="#ff2d55"/><rect x="150" y="104" width="14" height="8" fill="#a78bfa"/></svg></div>
+      <div class="step"><span class="n">02</span><h3>Understand</h3><p>A neural network labels each object, reads a person's pose, and knows a person behind a fence can't step into the path.</p>
+        <svg viewBox="0 0 240 150"><rect x="70" y="22" width="44" height="104" fill="none" stroke="#ff2d55" stroke-width="2" stroke-dasharray="10 60" stroke-dashoffset="5"/><g stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round" fill="none"><circle cx="92" cy="38" r="7"/><path d="M92 45v34M92 53l-12 14M92 53l12 14M92 79l-9 26M92 79l9 26"/></g><rect x="70" y="10" width="62" height="11" fill="#ff2d55"/><text x="73" y="19" font-family="JetBrains Mono" font-size="8" fill="#fff">PERSON 98%</text><path d="M150 30v100M200 30v100M150 40h50M150 120h50" stroke="#fbbf24" stroke-width="2"/><path d="M150 40l50 80M200 40l-50 80" stroke="#fbbf24" stroke-opacity=".5"/><circle cx="175" cy="62" r="6" fill="#8b95a3"/><path d="M175 68v22" stroke="#8b95a3" stroke-width="3"/><text x="146" y="142" font-family="JetBrains Mono" font-size="8" fill="#8b95a3">BEHIND BARRIER</text></svg></div>
+      <div class="step"><span class="n">03</span><h3>Predict</h3><p>It projects every person three seconds ahead and checks that path against its own. Only a real conflict changes the plan.</p>
+        <svg viewBox="0 0 240 150"><path d="M20 112H220" stroke="#06b6d4" stroke-width="3" stroke-dasharray="8 6"/><rect x="24" y="100" width="34" height="24" rx="4" fill="#ff6a1a"/><circle cx="160" cy="34" r="6" fill="#ff2d55"/><g fill="#fbbf24"><circle cx="160" cy="56" r="5" opacity=".9"/><circle cx="160" cy="74" r="4.4" opacity=".7"/><circle cx="160" cy="92" r="3.8" opacity=".5"/></g><circle cx="160" cy="112" r="11" fill="none" stroke="#ff2d55" stroke-width="2.5"><animate attributeName="r" values="9;13;9" dur="1.2s" repeatCount="indefinite"/></circle><text x="170" y="138" font-family="JetBrains Mono" font-size="9" fill="#ff8aa0">CROSSING IN 1.8 s</text></svg></div>
+      <div class="step"><span class="n">04</span><h3>Adapt</h3><p>It eases off, gives way at crossings and keeps going when people walk clear. Every decision is logged with its reason.</p>
+        <svg viewBox="0 0 240 150"><path d="M20 40 C80 40 90 100 130 100 S190 40 220 40" fill="none" stroke="#16a34a" stroke-width="3"/><path d="M20 40H220" stroke="#5d6876" stroke-dasharray="4 5"/><text x="22" y="30" font-family="JetBrains Mono" font-size="9" fill="#93a0b0">SPEED</text><text x="110" y="122" font-family="JetBrains Mono" font-size="9" fill="#fbbf24">EASE OFF · 1.3 m/s</text><circle r="5" fill="#ff6a1a"><animateMotion dur="4s" repeatCount="indefinite" path="M20 40 C80 40 90 100 130 100 S190 40 220 40"/></circle></svg></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.diff{padding:90px 0}
+.cmpw{margin-top:40px;border-radius:24px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cmpt{width:100%;min-width:720px;border-collapse:collapse;font-size:15px}
+.swipe{display:none;font:600 12px "JetBrains Mono";color:var(--mute);margin-top:10px}
+@media(max-width:760px){.swipe{display:block}}
+.cmpt th{font:600 13px Sora;text-align:left;padding:18px 18px;background:var(--soft);vertical-align:bottom}
+.cmpt th small{display:block;font:500 11.5px Inter;color:var(--mute);margin-top:3px}
+.cmpt th.us{background:var(--ink);color:#fff;position:relative}
+.cmpt th.us small{color:#c3cad3}
+.cmpt td{padding:14px 18px;border-top:1px solid var(--line);vertical-align:top}
+.cmpt td:first-child{font-weight:600}
+.cmpt td.us{background:#fff7f2;font-weight:600}
+.y{color:var(--green);font-weight:700}.n{color:#b4bcc6}.p{color:#b7791f;font-weight:600}
+.new{display:inline-block;font:700 10px "JetBrains Mono";padding:2px 7px;border-radius:999px;background:var(--grad);color:#fff;margin-inline-start:6px;vertical-align:2px}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:900px){.cards3{grid-template-columns:minmax(0,1fr)}}
+.c3{border-radius:22px;padding:24px;background:linear-gradient(160deg,#0f1216,#1a1f26);color:#fff;position:relative;overflow:hidden}
+.c3::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgb(255 106 26/.35),transparent 70%)}
+.c3 h3{font-size:22px;margin:10px 0 8px}
+.c3 p{margin:0;color:#b9c2cc;font-size:15px}
+.c3 .k{font:600 12px "JetBrains Mono";color:#ffb08a}
+</style>
+<section class="diff" id="diff">
+  <div class="wrap">
+    <div class="sec-h"><h2>Same idea as today's AI vehicles. <span class="grad">Five things more.</span></h2><p>AI perception on pallet vehicles is already here: vehicles that tell a person from a pallet and slow down by distance. Argus keeps all of that and adds what an experienced driver does.</p></div>
+    <div class="cmpw scroll"><table class="cmpt">
+      <thead><tr><th style="width:30%"></th><th>Classic AGV<small>laser safety fields</small></th><th>AI-perception AIVs<small>as publicly described today</small></th><th class="us">Argus<small>this concept</small></th></tr></thead>
+      <tbody>
+        <tr><td>Tells a person from a pallet or a forklift</td><td class="n">No, a shape in a field</td><td class="y">Yes</td><td class="us y">Yes, plus body pose</td></tr>
+        <tr><td>Ignores people behind a fence or window</td><td class="n">No, stops anyway</td><td class="y">Yes</td><td class="us y">Yes</td></tr>
+        <tr><td>Slows by distance instead of stopping</td><td class="p">Fixed slow zones</td><td class="y">Yes</td><td class="us y">Yes</td></tr>
+        <tr><td>Finds the real pallet position and adjusts docking</td><td class="n">No</td><td class="y">Yes</td><td class="us y">Yes</td></tr>
+        <tr><td>Recognises crossings without setup</td><td class="n">No</td><td class="y">Yes</td><td class="us y">Yes, and gives way</td></tr>
+        <tr><td>Predicts where each person will be in 3 s<span class="new">NEW</span></td><td class="n">No</td><td class="n">Not described</td><td class="us y">Yes</td></tr>
+        <tr><td>Sees around racks through other vehicles<span class="new">NEW</span></td><td class="n">No</td><td class="n">Not described</td><td class="us y">Yes, fleet sight</td></tr>
+        <tr><td>Explains every slow-down and stop<span class="new">NEW</span></td><td class="n">No</td><td class="n">Not described</td><td class="us y">Yes, live log</td></tr>
+        <tr><td>Keeps skeletons, never faces<span class="new">NEW</span></td><td class="n">—</td><td class="n">Not described</td><td class="us y">Yes, on-device</td></tr>
+        <tr><td>Tested in a digital twin before go-live<span class="new">NEW</span></td><td class="n">No</td><td class="n">Not described</td><td class="us y">Yes</td></tr>
+      </tbody>
+    </table></div>
+    <p class="swipe">← swipe the table to see Argus →</p>
+    <div class="cards3">
+      <div class="c3"><span class="k">INTENT</span><h3>It knows who is about to cross</h3><p>A picker walking alongside is fine. Someone stepping toward the lane in 1.8 s is not. Argus tells them apart and only slows for the second.</p></div>
+      <div class="c3"><span class="k">FLEET SIGHT</span><h3>It sees around the racks</h3><p>The vehicle in the next aisle shares what it sees. A person about to walk out from behind a rack is tracked before they appear.</p></div>
+      <div class="c3"><span class="k">GLASS BOX</span><h3>Every decision has a reason</h3><p>"Packer P8 is behind a barrier: no need to slow." Safety managers read the log instead of guessing why the robot stopped.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.res{background:#0b0d10;color:#fff;padding:90px 0;position:relative;overflow:hidden}
+.res::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 360px at 85% 0%,rgb(255 106 26/.18),transparent 70%),radial-gradient(700px 400px at 0% 100%,rgb(6 182 212/.14),transparent 70%)}
+.res .wrap{position:relative}
+.res h2{font-size:clamp(32px,4.2vw,52px);color:#fff}
+.res .sec-h p{color:#aab4bf}
+.prog{margin-top:30px;font:12px "JetBrains Mono";color:#93a0b0}
+.prog i{display:block;height:3px;border-radius:2px;background:rgb(255 255 255/.08);margin-top:8px;overflow:hidden}
+.prog i b{display:block;height:100%;width:0;background:var(--grad);transition:width .2s}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+@media(max-width:900px){.metrics{grid-template-columns:minmax(0,1fr)}}
+.mt{background:rgb(255 255 255/.04);border:1px solid rgb(255 255 255/.08);border-radius:20px;padding:20px}
+.mt .l{font-size:14px;color:#aab4bf}
+.mt .big{font:700 40px Sora;letter-spacing:-.03em;margin:4px 0 12px}
+.mt .big small{font:500 14px Inter;color:#93a0b0;margin-inline-start:6px}
+.br{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:10px;align-items:center;font:12px "JetBrains Mono";margin-top:6px}
+.br .t{height:10px;border-radius:5px;background:rgb(255 255 255/.07);overflow:hidden}
+.br .t i{display:block;height:100%;border-radius:5px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.br.a .t i{background:var(--grad)}.br.g .t i{background:#7d8896}
+.br span:last-child{text-align:right}
+.method{margin-top:22px;font-size:13.5px;color:#93a0b0;max-width:90ch}
+</style>
+<section class="res" id="results">
+  <div class="wrap">
+    <div class="sec-h"><h2>One hour on the same floor</h2><p>Your browser is running the digital twin right now: both vehicles, the same route, the same eight people, the same forklift, for one simulated hour.</p></div>
+    <div class="prog" id="prog">Simulating 0 of 60 minutes…<i><b id="progB"></b></i></div>
+    <div class="metrics" id="metrics"></div>
+    <p class="method">How it's counted: a needless stop is one caused by someone behind a barrier, or by someone outside the vehicle's lane who was never going to cross its path. "People kept waiting" adds up the seconds people stood still because a moving vehicle was in their way. The classic AGV uses laser safety fields and the fixed slow zones such vehicles are usually given where people work. All parameters are in <code style="color:#fff">demo/data.js</code>.</p>
+  </div>
+</section>
+
+<style>
+.neural{padding:90px 0}
+.nwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:30px;margin-top:40px;align-items:center}
+@media(max-width:980px){.nwrap{grid-template-columns:minmax(0,1fr)}}
+.nbox{border-radius:24px;background:#0b0d10;padding:18px;box-shadow:var(--shadow)}
+#netSvg{width:100%;height:auto;display:block}
+.headsl{display:flex;flex-direction:column;gap:12px}
+.hd{display:grid;grid-template-columns:12px minmax(0,1fr);gap:12px;align-items:start}
+.hd i{width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
+.hd b{display:block;font:700 16px Sora}
+.hd span{font-size:14.5px;color:var(--mute)}
+.safe{margin-top:22px;border-radius:20px;padding:20px 22px;background:#f0fdf4;border:1px solid #bbf7d0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.safe b{font:700 17px Sora}
+.safe p{margin:4px 0 0;font-size:15px;color:#3f5a48}
+</style>
+<section class="neural" id="neural">
+  <div class="wrap">
+    <div class="sec-h"><h2>The neural stack inside the dome</h2><p>Four camera streams become one bird's-eye picture of the floor. Five heads read it, and a planner turns their answers into a speed.</p></div>
+    <div class="nwrap">
+      <div class="nbox"><svg id="netSvg" viewBox="0 0 760 380" role="img" aria-label="Animated diagram of the Argus neural network"></svg></div>
+      <div class="headsl">
+        <div class="hd" style="--c:#ff2d55"><i></i><div><b>Detect</b><span>People, forklifts, vehicles, pallets, signs and obstacles, with a confidence for each.</span></div></div>
+        <div class="hd" style="--c:#06b6d4"><i></i><div><b>Pose</b><span>15 body keypoints per person: facing, walking, bending, reaching into the lane.</span></div></div>
+        <div class="hd" style="--c:#f59e0b"><i></i><div><b>Intent</b><span>Where each person will be over the next three seconds.</span></div></div>
+        <div class="hd" style="--c:#16a34a"><i></i><div><b>Context</b><span>Barriers, windows, crossings and zones: what can and can't reach the path.</span></div></div>
+        <div class="hd" style="--c:#8b5cf6"><i></i><div><b>Pallet</b><span>Real pallet position and skew, so docking adjusts by the centimetre.</span></div></div>
+      </div>
+    </div>
+    <div class="safe"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3 38 9v12c0 10-7 17-16 20C13 38 6 31 6 21V9Z" fill="#16a34a"/><path d="m14 22 6 6 11-12" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>AI advises. Certified safety decides.</b><p>Argus's AI only lowers speed or plans a stop. A certified safety layer (safety scanners and controller) still enforces protective stops underneath. The AI makes the vehicle smarter, never less safe.</p></div></div>
+  </div>
+</section>
+
+<style>
+.priv{background:var(--soft);padding:80px 0}
+.priv .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:860px){.priv .wrap{grid-template-columns:minmax(0,1fr)}}
+.priv h2{font-size:clamp(30px,3.8vw,46px)}
+.priv p{color:var(--mute);font-size:17.5px}
+.priv ul{padding:0;list-style:none;margin:20px 0 0}
+.priv li{padding:10px 0 10px 30px;border-top:1px solid var(--line);position:relative}
+.priv li::before{content:"";position:absolute;left:0;top:15px;width:16px;height:16px;border-radius:50%;background:var(--grad)}
+.pv{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pv div{border-radius:20px;background:#0b0d10;aspect-ratio:3/4;display:grid;place-items:center;position:relative;overflow:hidden}
+.pv span{position:absolute;left:12px;bottom:10px;font:600 11px "JetBrains Mono";color:#93a0b0}
+.pv svg{width:70%}
+</style>
+<section class="priv">
+  <div class="wrap">
+    <div>
+      <h2>It sees a person, <span class="grad">not a face.</span></h2>
+      <p>Everything runs on the vehicle. The network turns pixels into boxes and skeletons, and only those leave the dome.</p>
+      <ul><li>No faces, no video stored by default</li><li>Skeletons and positions only, kept for the event log</li><li>Works the same for everyone on the floor</li></ul>
+    </div>
+    <div class="pv" aria-hidden="true">
+      <div><svg viewBox="0 0 100 140"><circle cx="50" cy="22" r="13" fill="#f1c27d"/><rect x="30" y="38" width="40" height="46" rx="8" fill="#ff6a1a"/><rect x="31" y="54" width="38" height="4" fill="#e5e7eb"/><rect x="34" y="84" width="13" height="44" rx="5" fill="#232a36"/><rect x="53" y="84" width="13" height="44" rx="5" fill="#232a36"/><path d="M36 16a14 9 0 0 1 28 0Z" fill="#facc15"/></svg><span>CAMERA</span></div>
+      <div><svg viewBox="0 0 100 140" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"><circle cx="50" cy="20" r="8"/><path d="M50 28v52M50 36 30 58M50 36l20 22M50 80l-12 46M50 80l12 46"/><g fill="#fff" stroke="none"><circle cx="50" cy="36" r="3"/><circle cx="30" cy="58" r="3"/><circle cx="70" cy="58" r="3"/><circle cx="50" cy="80" r="3"/><circle cx="38" cy="126" r="3"/><circle cx="62" cy="126" r="3"/></g></svg><span>WHAT ARGUS KEEPS</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.twin{padding:90px 0}
+.twin .box{border-radius:28px;padding:44px;background:linear-gradient(135deg,#0f1216,#1d232c);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center;position:relative;overflow:hidden}
+@media(max-width:860px){.twin .box{grid-template-columns:minmax(0,1fr);padding:28px}}
+.twin .box::after{content:"";position:absolute;inset:auto -100px -160px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgb(6 182 212/.25),transparent 70%)}
+.twin h2{font-size:clamp(28px,3.4vw,42px);color:#fff}
+.twin p{color:#b9c2cc}
+.twin ol{margin:0;padding-inline-start:22px;color:#dfe5eb}
+.twin li{margin:8px 0}
+</style>
+<section class="twin">
+  <div class="wrap"><div class="box">
+    <div><h2>Test your floor before the first vehicle arrives</h2><p>The demo is a digital twin: racks, lanes, crossings, people and vehicles, all from one data file. Draw your own layout, add your shifts, and see how the fleet behaves before anything is installed.</p></div>
+    <ol><li>Describe the layout in <span class="mono">data.js</span>: racks, fences, crossings, routes</li><li>Add the people and vehicles that share the floor</li><li>Run a shift and compare Argus with a classic AGV</li><li>Read the log to see every decision</li></ol>
+  </div></div>
+</section>
+
+<style>
+.faq{padding:20px 0 90px}
+.faq h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:24px}
+.faq details{border-top:1px solid var(--line);padding:18px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font:600 18px Sora;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";font-size:24px;color:var(--mute);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--mute);margin:10px 0 0;max-width:80ch}
+</style>
+<section class="faq" id="faq">
+  <div class="wrap" style="max-width:900px">
+    <h2>Questions</h2>
+    <details><summary>Is Argus a real product?</summary><p>No. Argus is a concept built for the Glass Cockpit series to show how an AI-perception vehicle thinks. The warehouse, people and numbers are fictional and come from the simulator in the demo.</p></details>
+    <details><summary>Does the AI replace safety scanners?</summary><p>No. In the Argus concept the AI only lowers speed or plans stops earlier. A certified safety layer stays underneath and enforces protective stops on its own.</p></details>
+    <details><summary>Where do the results come from?</summary><p>From the same simulator as the 3D demo, running in your browser. Both vehicles drive the same route at the same time among the same people. Every parameter, including the classic AGV's safety fields and slow zones, is in one data file you can change.</p></details>
+    <details><summary>How is "needless stop" defined?</summary><p>A stop caused by someone behind a barrier, or by someone outside the vehicle's lane whose predicted path never crosses it. Stops for people in the lane and giving way at crossings are never counted as needless.</p></details>
+    <details><summary>Can I use the code?</summary><p>Yes, it's free. Ask on LinkedIn and I'll send you the full project: the 3D twin, the simulator, the neural view and this page.</p></details>
+  </div>
+</section>
+
+<style>
+.cta{padding:0 0 80px}
+.cta .box{border-radius:28px;padding:50px 30px;text-align:center;background:var(--grad);color:#fff;position:relative;overflow:hidden}
+.cta .box::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 220px at 50% 0%,rgb(255 255 255/.25),transparent 70%)}
+.cta h2{font-size:clamp(30px,4vw,48px);color:#fff;position:relative}
+.cta p{position:relative;font-size:18px;opacity:.92;margin:12px 0 24px}
+.cta .btn{position:relative;background:#fff;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600;color:var(--ink)}
+footer p{margin:0;max-width:70ch}
+</style>
+<section class="cta">
+  <div class="wrap"><div class="box">
+    <h2>Get the full source code, free</h2>
+    <p>The 3D digital twin, the simulator, the neural view and this page. Ask and I'll send it.</p>
+    <a class="btn li" href="#">Ask on LinkedIn →</a>
+  </div></div>
+</section>
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--ink)">Argus</b> is Day 02 of <a href="../index.html">Glass Cockpit</a>, one idea a day, rebuilt in the open. Inspired by Alstef Group's AIV autonomous industrial vehicle page and a godoftech.ai reel on AI-built warehouse simulations. Independent concept: not affiliated with any company. Fictional warehouse, people and data.</p>
+    <nav aria-label="Links"><a href="demo/index.html">Live demo</a><a href="../index.html">All projects</a><a class="li" href="#">LinkedIn</a></nav>
+  </div>
+</footer>
+
+<script src="demo/data.js"></script>
+<script src="demo/sim.js"></script>
+<script>
+{
+  const LINKEDIN = "https://www.linkedin.com/in/hamza-abidi-1b817a203";
+  document.querySelectorAll("a.li").forEach((a) => { a.href = LINKEDIN; a.target = "_blank"; a.rel = "noopener"; });
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* hero: the Argus eye, a live mini radar */
+  {
+    const svg = document.getElementById("eyeSvg");
+    const people = Array.from({ length: 6 }, (_, i) => ({ a: (i / 6) * Math.PI * 2 + 0.4, r: 120 + (i % 3) * 45, s: 0.12 + (i % 4) * 0.05, dir: i % 2 ? 1 : -1 }));
+    svg.innerHTML = `
+      <defs>
+        <radialGradient id="eg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff6a1a" stop-opacity=".18"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="eg2" x1="0" x2="1"><stop offset="0" stop-color="#ff6a1a"/><stop offset="1" stop-color="#ff2d55"/></linearGradient>
+        <linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#06b6d4" stop-opacity="0"/><stop offset="1" stop-color="#06b6d4" stop-opacity=".35"/></linearGradient>
+      </defs>
+      <circle cx="260" cy="260" r="250" fill="url(#eg)"/>
+      ${[80, 140, 200, 250].map((r) => `<circle cx="260" cy="260" r="${r}" fill="none" stroke="#0b0d10" stroke-opacity=".07"/>`).join("")}
+      <path d="M260 260 L510 260 A250 250 0 0 0 437 83 Z" fill="url(#sw)" id="sweep"/>
+      <g id="ppl"></g>
+      <g id="trails"></g>
+      <rect x="225" y="232" width="70" height="56" rx="12" fill="#0b0d10"/>
+      <rect x="295" y="248" width="40" height="5" rx="2" fill="#9aa4b2"/><rect x="295" y="267" width="40" height="5" rx="2" fill="#9aa4b2"/>
+      <circle cx="248" cy="246" r="14" fill="#06b6d4"/><circle cx="248" cy="246" r="20" fill="none" stroke="#06b6d4" stroke-opacity=".5"><animate attributeName="r" values="16;30;16" dur="2.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".6;0;.6" dur="2.4s" repeatCount="indefinite"/></circle>
+      <rect x="228" y="276" width="64" height="4" rx="2" fill="url(#eg2)"/>`;
+    const ppl = svg.querySelector("#ppl"), sweep = svg.querySelector("#sweep"), tr = svg.querySelector("#trails");
+    let t = 0, last = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+      sweep.setAttribute("transform", `rotate(${(t * 70) % 360} 260 260)`);
+      let g = "", tg = "";
+      people.forEach((p, i) => {
+        p.a += p.s * p.dir * dt;
+        const x = 260 + Math.cos(p.a) * p.r, y = 260 + Math.sin(p.a) * p.r;
+        const fx = 260 + Math.cos(p.a + p.s * p.dir * 3) * p.r, fy = 260 + Math.sin(p.a + p.s * p.dir * 3) * p.r;
+        const conflict = i === 1;
+        const c = conflict ? "#ff2d55" : "#0b0d10";
+        tg += `<line x1="${x}" y1="${y}" x2="${fx}" y2="${fy}" stroke="${conflict ? "#ff2d55" : "#f59e0b"}" stroke-width="2" stroke-dasharray="4 5" opacity=".8"/>`;
+        g += `<g transform="translate(${x} ${y})"><rect x="-14" y="-20" width="28" height="40" rx="3" fill="none" stroke="${conflict ? "#ff2d55" : "#06b6d4"}" stroke-width="1.6"/><circle cy="-10" r="4.5" fill="${c}"/><path d="M0 -5v13M0 0l-6 5M0 0l6 5M0 8l-4 9M0 8l4 9" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/><text x="16" y="-14" font-family="JetBrains Mono" font-size="9" fill="${conflict ? "#ff2d55" : "#5b6573"}">${conflict ? "CROSSING 1.8s" : "P" + (i + 1) + " · " + (90 + i) + "%"}</text></g>`;
+      });
+      ppl.innerHTML = g; tr.innerHTML = tg;
+      if (!reduce) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* results: run one simulated hour in the browser, in small chunks */
+  {
+    const D = window.ARGUS_DATA, sim = window.ARGUS_SIM.createSim(D);
+    const total = 3600, dt = 1 / 20;
+    let t = 0;
+    const metrics = document.getElementById("metrics"), prog = document.getElementById("prog"), progB = document.getElementById("progB");
+    function step() {
+      const t0 = performance.now();
+      while (t < total - 1e-9 && performance.now() - t0 < 28) { for (let k = 0; k < 40 && t < total - 1e-9; k++) { sim.step(dt); t += dt; } }
+      progB.style.width = (t / total) * 100 + "%";
+      prog.firstChild.textContent = t < total ? `Simulating ${Math.floor(t / 60)} of 60 minutes…` : "One simulated hour, computed in your browser just now";
+      if (t < total) setTimeout(step, 0); else show(sim.summary());
+    }
+    function bar(cls, name, v, max, fmt) { return `<div class="br ${cls}"><span>${name}</span><div class="t"><i style="width:${max ? Math.max(2, (v / max) * 100) : 0}%"></i></div><span>${fmt(v)}</span></div>`; }
+    function show(s) {
+      const a = s.argus, g = s.agv;
+      const pct = (x, y) => (y ? Math.round(((x - y) / y) * 100) : 0);
+      const cards = [
+        { l: "Pallets per hour", big: `${a.palletsPerHour.toFixed(0)}<small>vs ${g.palletsPerHour.toFixed(0)}</small>`, A: a.palletsPerHour, G: g.palletsPerHour, f: (v) => v.toFixed(0) },
+        { l: "Needless stops", big: `${a.needless}<small>vs ${g.needless}</small>`, A: a.needless, G: g.needless, f: (v) => String(v) },
+        { l: "Seconds people waited for the vehicle", big: `${a.peopleWait.toFixed(0)} s<small>vs ${g.peopleWait.toFixed(0)} s</small>`, A: a.peopleWait, G: g.peopleWait, f: (v) => v.toFixed(0) + " s" },
+        { l: "Average speed (m/s)", big: `${a.avgSpeed.toFixed(2)}<small>vs ${g.avgSpeed.toFixed(2)}</small>`, A: a.avgSpeed, G: g.avgSpeed, f: (v) => v.toFixed(2) },
+        { l: "Hidden people tracked via the fleet", big: `${a.shared}<small>AGV: none</small>`, A: a.shared, G: 0, f: (v) => String(v) },
+        { l: "Times it gave way at a crossing", big: `${a.yields}<small>AGV: never</small>`, A: a.yields, G: g.yields, f: (v) => String(v) }
+      ];
+      metrics.innerHTML = cards.map((c) => { const m = Math.max(c.A, c.G); return `<div class="mt"><div class="l">${c.l}</div><div class="big">${c.big}</div>${bar("a", "ARGUS", c.A, m, c.f)}${bar("g", "AGV", c.G, m, c.f)}</div>`; }).join("");
+      const chips = document.getElementById("heroChips");
+      const up = pct(a.palletsPerHour, g.palletsPerHour), wait = pct(a.peopleWait, g.peopleWait);
+      chips.innerHTML = `<div class="chip"><b class="grad">${up >= 0 ? "+" : ""}${up}%</b><span>pallets per hour vs a classic AGV</span></div><div class="chip"><b>${a.needless} vs ${g.needless}</b><span>needless stops in an hour</span></div><div class="chip"><b>${wait}%</b><span>time people wait for it</span></div>`;
+    }
+    // start when the page is idle so the first paint stays fast
+    metrics.innerHTML = ["Pallets per hour", "Needless stops", "Seconds people waited for the vehicle", "Average speed (m/s)", "Hidden people tracked via the fleet", "Times it gave way at a crossing"].map((l) => `<div class="mt"><div class="l">${l}</div><div class="big" style="color:#3a424d">…</div>${bar("a", "ARGUS", 0, 0, () => "")}${bar("g", "AGV", 0, 0, () => "")}</div>`).join("");
+    setTimeout(step, 200);
+  }
+
+  /* neural stack diagram */
+  {
+    const svg = document.getElementById("netSvg");
+    const cols = [
+      { x: 60, n: 4, lab: "4 DOME CAMS", c: "#06b6d4" },
+      { x: 190, n: 6, lab: "ENCODER", c: "#06b6d4" },
+      { x: 310, n: 8, lab: "", c: "#06b6d4" },
+      { x: 430, n: 6, lab: "BEV FUSION", c: "#06b6d4" },
+      { x: 560, n: 5, lab: "5 HEADS", c: null },
+      { x: 690, n: 1, lab: "PLANNER", c: "#ff6a1a" }
+    ];
+    const hc = ["#ff2d55", "#06b6d4", "#f59e0b", "#16a34a", "#8b5cf6"], hl = ["DETECT", "POSE", "INTENT", "CONTEXT", "PALLET"];
+    const N = cols.map((c) => Array.from({ length: c.n }, (_, k) => ({ x: c.x, y: c.n === 1 ? 180 : 40 + (k * 280) / (c.n - 1) })));
+    let g = "";
+    for (let i = 0; i < N.length - 1; i++) for (const a of N[i]) for (const b of N[i + 1]) g += `<path d="M${a.x} ${a.y}C${(a.x + b.x) / 2} ${a.y} ${(a.x + b.x) / 2} ${b.y} ${b.x} ${b.y}" stroke="#94a3b8" stroke-opacity=".12" fill="none"/>`;
+    // flowing pulses
+    let pid = 0;
+    for (let i = 0; i < N.length - 1; i++) for (let k = 0; k < 6; k++) {
+      const a = N[i][(k * 3) % N[i].length], b = N[i + 1][(k * 5 + i) % N[i + 1].length];
+      const d = `M${a.x} ${a.y}C${(a.x + b.x) / 2} ${a.y} ${(a.x + b.x) / 2} ${b.y} ${b.x} ${b.y}`;
+      const col = i >= 3 ? "#ff6a1a" : "#22d3ee";
+      g += `<circle r="3" fill="${col}"><animateMotion dur="${1.1 + (k % 3) * 0.3}s" begin="${(k * 0.27 + i * 0.4) % 2}s" repeatCount="indefinite" path="${d}"/></circle>`;
+      pid++;
+    }
+    N.forEach((col, i) => col.forEach((n, k) => {
+      const c = i === 4 ? hc[k] : cols[i].c;
+      g += `<circle cx="${n.x}" cy="${n.y}" r="${i === 5 ? 16 : 8}" fill="#0b0d10" stroke="${c}" stroke-width="2"/><circle cx="${n.x}" cy="${n.y}" r="${i === 5 ? 9 : 4}" fill="${c}"><animate attributeName="opacity" values="1;.35;1" dur="${1.4 + ((i + k) % 4) * 0.3}s" repeatCount="indefinite"/></circle>`;
+      if (i === 4) g += `<text x="${n.x + 16}" y="${n.y + 4}" font-family="JetBrains Mono" font-size="11" fill="${c}">${hl[k]}</text>`;
+      if (i === 0) g += `<rect x="${n.x - 46}" y="${n.y - 9}" width="26" height="18" rx="3" fill="none" stroke="#5d6876"/><circle cx="${n.x - 33}" cy="${n.y}" r="4" fill="#5d6876"/>`;
+    }));
+    cols.forEach((c) => c.lab && (g += `<text x="${c.x}" y="372" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#7d8896">${c.lab}</text>`));
+    g += `<text x="690" y="215" text-anchor="middle" font-family="Sora" font-size="13" font-weight="700" fill="#fff">1.3 m/s</text>`;
+    svg.innerHTML = g;
+  }
+}
+</script>
+</body>
+</html>
