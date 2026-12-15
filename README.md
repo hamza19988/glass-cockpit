@@ -2,9 +2,10 @@
 
 **Every instrument in view.** One project a day: take a dashboard or idea worth learning from, rebuild it in the open, explain how it works, and hand over the code so anyone can build on it.
 
- Project | What it explains |
+| Day | Project | What it explains |
 |---|---|---|
-[Hold the Flight](hold-the-flight/) | Airline ops: how long should a plane wait for late connecting passengers? 3D airport, three dashboard views and an AI copilot that spawns agents. |
+| 02 | [Argus AIV](argus/) | Warehouse automation: an AI forklift that detects people, predicts their path and adapts its speed, vs a classic AGV on the same shift. |
+| 01 | [Hold the Flight](hold-the-flight/) | Airline ops: how long should a plane wait for late connecting passengers? 3D airport, three dashboard views and an AI copilot that spawns agents. |
 
 Every project is plain HTML and JavaScript, no build step, fictional data, MIT licence.
 
@@ -18,7 +19,7 @@ Then open the project folder in your browser.
 
 ## Deploy
 
-Import this repo at vercel.com/new (Framework Preset: Other). The root redirects to the latest project.
+Import this repo at vercel.com/new (Framework Preset: Other). The root page lists every project.
 
 ## Live AI agents (optional)
 

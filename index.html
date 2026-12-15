@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass Cockpit · Every instrument in view</title>
+<meta name="claude:search" content="Home page of Glass Cockpit, a series of interactive projects that each rebuild one real-world decision system in the open: an airline ops dashboard that decides how long to hold a flight, and an AI forklift that detects people and predicts their path. Clean white hub with a card per project, live demos and free source code on request.">
+<meta name="description" content="Glass Cockpit: one real decision system a day, rebuilt as an interactive demo. Airline ops, AI forklifts and more. Free source code on request.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0b0d10;--mute:#5b6573;--line:#e8ebef;--soft:#f5f6f8;--shadow:0 1px 2px rgb(11 13 16/.05),0 18px 44px rgb(11 13 16/.09)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.05;letter-spacing:-.025em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:2px solid #ff2d55;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font:800 17px Sora;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;background:var(--ink);color:#fff}
+.hero{padding:70px 0 50px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-160px -120px auto;height:560px;background:radial-gradient(560px 280px at 20% 30%,rgb(19 163 154/.12),transparent 70%),radial-gradient(560px 280px at 80% 20%,rgb(255 106 26/.12),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-block;font:600 12.5px "JetBrains Mono";letter-spacing:.06em;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:#fff}
+.hero h1{font-size:clamp(48px,7.5vw,96px);font-weight:800;margin:22px 0 0;max-width:14ch}
+.hero h1 span{background:linear-gradient(110deg,#0b5b5c,#1d8f87 35%,#ff6a1a 70%,#ff2d55);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:20px;color:var(--mute);max-width:60ch;margin:22px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:26px;margin-top:34px;font-size:15px;color:var(--mute)}
+.stats b{display:block;font:700 30px Sora;color:var(--ink);letter-spacing:-.02em}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#"><svg width="30" height="30" viewBox="0 0 38 38" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b5b5c"/><stop offset=".5" stop-color="#1d8f87"/><stop offset="1" stop-color="#ff6a1a"/></linearGradient></defs><circle cx="19" cy="19" r="17" fill="none" stroke="url(#lg)" stroke-width="3"/><circle cx="19" cy="19" r="6" fill="url(#lg)"/><g stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"><path d="M19 13V5M19 25v8M13.8 16 6.9 12M24.2 22l6.9 4M13.8 22l-6.9 4M24.2 16l6.9-4"/></g></svg>Glass Cockpit</a>
+  <a class="btn li" href="#">Ask for the source code</a>
+</div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">A SERIES · ONE IDEA A DAY</span>
+    <h1>Every instrument <span>in view.</span></h1>
+    <p>Each project takes one real decision system, from airline operations to AI forklifts, and rebuilds it as a live, explorable demo, with the logic laid open so anyone can see how it decides.</p>
+    <div class="stats"><div><b>2</b>live projects</div><div><b>5</b>in the series</div><div><b>0</b>backends to install</div><div><b>Free</b>source code on request</div></div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-bottom:30px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{display:flex;flex-direction:column;border-radius:26px;overflow:hidden;text-decoration:none;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgb(11 13 16/.14)}
+.art{aspect-ratio:16/9;position:relative;overflow:hidden}
+.art svg{width:100%;height:100%;display:block}
+.body{padding:22px 24px 24px}
+.tag{font:600 12px "JetBrains Mono";letter-spacing:.06em;color:var(--mute)}
+.tag i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#16a34a;margin-inline-end:6px;vertical-align:1px}
+.body h2{font-size:30px;margin:8px 0 8px}
+.body p{margin:0;color:var(--mute);font-size:16px}
+.go{margin-top:16px;font-weight:700;font-size:15px}
+.soon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:80px}
+@media(max-width:860px){.soon{grid-template-columns:minmax(0,1fr)}}
+.s{border-radius:22px;border:1.5px dashed #d5dbe2;padding:24px;background:var(--soft)}
+.s h3{font-size:20px;margin:8px 0 6px;color:#3b4450}
+.s p{margin:0;font-size:15px;color:var(--mute)}
+</style>
+<main class="wrap">
+  <div class="grid">
+    <a class="card" href="argus/">
+      <div class="art"><svg viewBox="0 0 640 360" aria-hidden="true"><rect width="640" height="360" fill="#0b0d10"/><defs><radialGradient id="a1"><stop offset="0" stop-color="#ff6a1a" stop-opacity=".35"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient></defs><circle cx="320" cy="200" r="190" fill="url(#a1)"/><g stroke="#e9b308" stroke-width="3" fill="none" opacity=".8"><path d="M60 300H580M60 250H580"/></g><rect x="40" y="60" width="200" height="14" fill="#e8590c" opacity=".7"/><rect x="40" y="110" width="200" height="14" fill="#e8590c" opacity=".7"/><rect x="40" y="160" width="200" height="14" fill="#e8590c" opacity=".7"/><g fill="#a9814f"><rect x="50" y="34" width="40" height="26"/><rect x="100" y="38" width="40" height="22"/><rect x="150" y="30" width="40" height="30"/><rect x="60" y="86" width="40" height="24"/><rect x="120" y="82" width="40" height="28"/><rect x="180" y="88" width="40" height="22"/><rect x="50" y="138" width="40" height="22"/><rect x="110" y="132" width="40" height="28"/></g><circle cx="320" cy="270" r="110" fill="none" stroke="#22d3ee" stroke-opacity=".35"/><rect x="290" y="250" width="64" height="40" rx="6" fill="#ff6a1a"/><circle cx="302" cy="246" r="10" fill="#22d3ee"/><rect x="354" y="262" width="40" height="5" fill="#9aa4b2"/><rect x="354" y="276" width="40" height="5" fill="#9aa4b2"/><g transform="translate(470 170)"><rect x="-22" y="-34" width="44" height="72" fill="none" stroke="#ff4d6d" stroke-width="2"/><circle cy="-18" r="7" fill="none" stroke="#22d3ee" stroke-width="2.4"/><path d="M0 -11v24M0 -4l-10 9M0 -4l10 9M0 13l-7 18M0 13l7 18" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" fill="none"/><rect x="-22" y="-52" width="86" height="16" fill="#ff4d6d"/><text x="-18" y="-40" font-family="JetBrains Mono" font-size="10" fill="#fff">PERSON 97%</text></g><g fill="#fbbf24"><circle cx="450" cy="215" r="5"/><circle cx="430" cy="240" r="4" opacity=".7"/><circle cx="410" cy="262" r="3.4" opacity=".5"/></g></svg></div>
+      <div class="body"><span class="tag"><i></i>DAY 02 · LIVE</span><h2>Argus AIV</h2><p>An AI forklift that sees people, predicts where they'll walk and adapts its speed. A 3D digital twin with human detection, a neural view and a live comparison with a classic AGV.</p><div class="go">Open Argus →</div></div>
+    </a>
+    <a class="card" href="hold-the-flight/">
+      <div class="art"><svg viewBox="0 0 640 360" aria-hidden="true"><rect width="640" height="360" fill="#f1f4f5"/><circle cx="320" cy="190" r="140" fill="none" stroke="#e1e7e9" stroke-width="26"/><circle cx="320" cy="190" r="40" fill="#fff" stroke="#c9d2d5" stroke-width="3"/><g stroke="#d9e0e2" stroke-width="10" stroke-linecap="round"><path d="M320 150V90M355 170l52-30M355 210l52 30M320 230v60M285 210l-52 30M285 170l-52-30"/></g><g fill="#fff" stroke="#0b5b5c" stroke-width="3"><circle cx="320" cy="80" r="16"/><circle cx="415" cy="135" r="16"/><circle cx="415" cy="245" r="16"/><circle cx="320" cy="300" r="16"/><circle cx="225" cy="245" r="16" stroke="#ff6b4a"/><circle cx="225" cy="135" r="16"/></g><path d="M415 135 L360 170 L310 205 L225 245" fill="none" stroke="#ff8a6e" stroke-width="5" stroke-linecap="round"/><rect x="20" y="20" width="110" height="52" rx="10" fill="#0b5b5c"/><rect x="138" y="20" width="110" height="52" rx="10" fill="#2a9d8f"/><rect x="460" y="20" width="160" height="150" rx="14" fill="#fff"/><text x="476" y="52" font-family="Sora" font-size="16" font-weight="700" fill="#11262a">Hold 15 min</text><rect x="476" y="70" width="128" height="5" rx="2" fill="#ff8a6e"/><text x="476" y="110" font-family="Sora" font-size="26" font-weight="700" fill="#11262a">37/38</text><text x="476" y="150" font-family="Sora" font-size="22" font-weight="700" fill="#11262a">€2,035</text></svg></div>
+      <div class="body"><span class="tag"><i></i>DAY 01 · LIVE</span><h2>Hold the Flight</h2><p>An airline ops dashboard built around one decision: hold a flight for 38 late connections? 3D hub airport, three views and an AI copilot that spawns agents.</p><div class="go">Open Hold the Flight →</div></div>
+    </a>
+  </div>
+  <div class="soon">
+    <div class="s"><span class="tag">DAY 03</span><h3>Coming next</h3><p>Follow on LinkedIn to see it first.</p></div>
+    <div class="s"><span class="tag">DAY 04</span><h3>In the works</h3><p>Another real decision system, rebuilt in the open.</p></div>
+    <div class="s"><span class="tag">DAY 05</span><h3>Your idea?</h3><p>Message me on LinkedIn with a system you'd like explained.</p></div>
+  </div>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+</style>
+<footer><div class="wrap"><span>Built by <b style="color:var(--ink)">Hamza Abidi</b> · Concept projects with fictional data, not affiliated with any company.</span><a class="li" href="#" style="font-weight:600;color:var(--ink)">LinkedIn</a></div></footer>
+<script>
+{
+  const LINKEDIN = "https://www.linkedin.com/in/hamza-abidi-1b817a203";
+  document.querySelectorAll("a.li").forEach((a) => { a.href = LINKEDIN; a.target = "_blank"; a.rel = "noopener"; });
+}
+</script>
+</body>
+</html>
