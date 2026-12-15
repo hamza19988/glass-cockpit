@@ -34,6 +34,6 @@ Without a key, the copilot runs its agents in demo mode in the browser.
 
 Open an issue with a decision or dashboard you'd like explained.
 
-Live demo and code: [github.com/hamza19988/help-people-understand](https://github.com/hamza19988/help-people-understand)
+**Live:** [glass-cockpit-weld.vercel.app](https://glass-cockpit-weld.vercel.app) · **Code:** [github.com/hamza19988/glass-cockpit](https://github.com/hamza19988/glass-cockpit)
 
 Built by [Hamza Abidi](https://www.linkedin.com/in/hamza-abidi-1b817a203).
