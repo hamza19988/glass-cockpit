@@ -1,5 +1,7 @@
 # Hold the Flight
 
+**Live demo:** [glass-cockpit-weld.vercel.app](https://glass-cockpit-weld.vercel.app)
+
 **Day 01 of Glass Cockpit.** An open-source 3D explainer of one airline decision: hold the flight, or let 38 connecting passengers miss it?
 
 ![Fictional data](https://img.shields.io/badge/data-fictional-ff6b4a) ![No build step](https://img.shields.io/badge/build-none-0b5b5c) ![MIT](https://img.shields.io/badge/license-MIT-0b5b5c)

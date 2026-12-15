@@ -245,7 +245,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
     </div>
     <div>
       <div class="code"><button class="copy" id="copy">Copy</button><pre id="cmd">git clone <span class="ghText">REPO_URL</span>
-cd help-people-understand
+cd glass-cockpit
 npx serve .</pre></div>
       <div class="tree"><b>hold-the-flight/</b><br>index.html       this page<br>app/index.html   the dashboard<br>app/data.js      every number starts here<br>app/model.js     decision maths + 4-week history<br>app/scene.js     the 3D airport<br>app/copilot.js   AI Copilot: agent network<br>app/app.js       views, charts, controls<br><b>api/recommend.js</b> live agents (Claude API)</div>
     </div>
@@ -299,14 +299,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:600}
   // Edit these two links once, everything on the page follows.
   const LINKS = {
     linkedin: "https://www.linkedin.com/in/hamza-abidi-1b817a203",
-    github: "https://github.com/hamza19988/help-people-understand"
+    github: "https://github.com/hamza19988/glass-cockpit"
   };
   document.querySelectorAll("a.li").forEach((a) => (a.href = LINKS.linkedin));
   document.querySelectorAll("a.gh").forEach((a) => {
     if (LINKS.github) a.href = LINKS.github;
     else { a.href = "#fork"; a.title = "Repository link coming soon"; }
   });
-  const repo = LINKS.github ? LINKS.github + ".git" : "https://github.com/<you>/help-people-understand.git";
+  const repo = LINKS.github ? LINKS.github + ".git" : "https://github.com/<you>/glass-cockpit.git";
   document.querySelectorAll(".ghText").forEach((s) => (s.textContent = repo));
 
   // Cost by hold time: same numbers as app/model.js
