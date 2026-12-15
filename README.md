@@ -2,9 +2,9 @@
 
 **Every instrument in view.** One project a day: take a dashboard or idea worth learning from, rebuild it in the open, explain how it works, and hand over the code so anyone can build on it.
 
-| Day | Project | What it explains |
+ Project | What it explains |
 |---|---|---|
-| 01 | [Hold the Flight](hold-the-flight/) | Airline ops: how long should a plane wait for late connecting passengers? 3D airport, three dashboard views and an AI copilot that spawns agents. |
+[Hold the Flight](hold-the-flight/) | Airline ops: how long should a plane wait for late connecting passengers? 3D airport, three dashboard views and an AI copilot that spawns agents. |
 
 Every project is plain HTML and JavaScript, no build step, fictional data, MIT licence.
 
