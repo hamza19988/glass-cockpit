@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold the Flight · Help People Understand</title>
+<meta name="claude:search" content="Project page for Hold the Flight, an open-source airport operations dashboard that shows how an airline decides how long to hold a departing flight for late connecting passengers. White product landing page with a live embedded 3D dashboard, the decision in numbers, the four views, how the model works and steps to fork and deploy. Day 1 of an open-source learning series.">
+<meta name="description" content="Should the plane wait? An open-source 3D airport dashboard built around one airline decision. Day 01 of Help People Understand.">
+<meta property="og:title" content="Hold the Flight: should the plane wait?">
+<meta property="og:description" content="An open-source 3D airport dashboard built around one airline decision. Day 01 of Help People Understand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--soft:#f4f6f7;--ink:#11262a;--mute:#5f6f73;--line:#e7ecee;--teal:#0b5b5c;--coral:#ff6b4a;--grad:linear-gradient(110deg,#0b5b5c,#1d8f87 45%,#ff8a6e);--shadow:0 1px 2px rgb(16 38 42/.05),0 12px 32px rgb(16 38 42/.08)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:15.5px;text-decoration:none;border:1.5px solid transparent}
+.btn.main{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgb(255 107 74/.25)}
+.btn.alt{border-color:var(--line);background:#fff}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-family:"JetBrains Mono",monospace}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"JetBrains Mono",monospace;font-size:.88em}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:rgb(255 255 255/.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;text-decoration:none}
+.nav nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-inline-start:auto;font-size:15px;font-weight:600;color:var(--mute)}
+.nav nav a{text-decoration:none;padding:8px 0}
+.nav nav a:hover{color:var(--ink)}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg width="30" height="30" viewBox="0 0 38 38" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b5b5c"/><stop offset=".55" stop-color="#1d8f87"/><stop offset="1" stop-color="#ff8a6e"/></linearGradient></defs><circle cx="19" cy="19" r="17" fill="none" stroke="url(#lg)" stroke-width="3"/><circle cx="19" cy="19" r="6" fill="url(#lg)"/><g stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"><path d="M19 13V5M19 25v8M13.8 16 6.9 12M24.2 22l6.9 4M13.8 22l-6.9 4M24.2 16l6.9-4"/></g></svg>
+      Help People Understand
+    </a>
+    <nav aria-label="Page">
+      <a href="#demo">Live demo</a>
+      <a href="#views">What's inside</a>
+      <a href="#how">How it decides</a>
+      <a href="#fork">Fork it</a>
+      <a class="gh" href="#">GitHub</a>
+      <a class="li" href="#">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{padding:64px 0 28px;text-align:center;background:radial-gradient(900px 380px at 80% 0%,rgb(255 107 74/.09),transparent 70%),radial-gradient(900px 380px at 15% 10%,rgb(19 163 154/.09),transparent 70%)}
+.day{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:600 13px "JetBrains Mono";color:var(--mute);margin-bottom:22px}
+.day b{width:8px;height:8px;border-radius:50%;background:var(--grad)}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800;max-width:15ch;margin:0 auto}
+.hero p{font-size:19px;color:var(--mute);max-width:60ch;margin:20px auto 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.note{font-size:13.5px;color:var(--mute);margin-top:16px}
+.frame{margin:44px auto 0;max-width:1400px;padding:0 20px}
+.win{border-radius:22px;background:#fff;box-shadow:0 40px 90px rgb(16 38 42/.16),0 0 0 1px rgb(16 38 42/.06);overflow:hidden}
+.win .bar{display:flex;gap:7px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:#fbfcfc}
+.win .bar i{width:11px;height:11px;border-radius:50%;background:#e2e7e9}
+.win .bar span{margin-inline-start:12px;font:12px "JetBrains Mono";color:var(--mute)}
+.win iframe{display:block;width:100%;height:min(86vh,980px);min-height:620px;border:0;background:#f3f5f6}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="day"><b></b>Day 01 · open source · fictional data</span>
+    <h1>Should the plane <span class="grad">wait?</span></h1>
+    <p>A full airport operations dashboard built around one decision. 38 passengers are running late for flight ZF 322 to Lisbon. Hold it, and for how long? Drag the slider, watch them run for the gate, and see why <b style="color:var(--ink)">15 minutes</b> is the cheapest answer.</p>
+    <div class="ctas">
+      <a class="btn main" href="app/index.html#operations">Open the live dashboard →</a>
+      <a class="btn alt gh" href="#">Get the code on GitHub</a>
+    </div>
+    <p class="note">Zafira Air and Al Rimal International are made up. The maths is real.</p>
+  </div>
+  <div class="frame" id="demo">
+    <div class="win"><div class="bar"><i></i><i></i><i></i><span>hold-the-flight · Operations</span></div><iframe src="app/index.html#operations" title="Hold the Flight live dashboard" loading="eager"></iframe></div>
+  </div>
+</section>
+
+<style>
+.nums{padding:56px 0 20px}
+.nums .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.nums .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.num{border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.num b{display:block;font-size:clamp(30px,3.6vw,42px);font-weight:700;letter-spacing:-.03em}
+.num span{font-size:15px;color:var(--mute)}
+</style>
+<section class="nums" aria-label="The decision in numbers">
+  <div class="wrap">
+    <div class="num"><b>€11,900</b><span>if the door closes on time and 35 passengers miss Lisbon</span></div>
+    <div class="num"><b class="grad">15 min</b><span>the hold with the lowest total cost</span></div>
+    <div class="num"><b>37 of 38</b><span>connections kept at that hold</span></div>
+    <div class="num"><b>€2,035</b><span>total cost of holding, knock-on delay included</span></div>
+  </div>
+</section>
+
+<style>
+.sec{padding:64px 0}
+.sec h2{font-size:clamp(30px,4vw,46px);font-weight:800;max-width:20ch}
+.lede{font-size:18.5px;color:var(--mute);max-width:62ch;margin:14px 0 0}
+.views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+@media(max-width:980px){.views{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.views{grid-template-columns:minmax(0,1fr)}}
+.vw{display:flex;flex-direction:column;border-radius:20px;background:var(--soft);padding:22px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.vw:hover{transform:translateY(-3px);box-shadow:var(--shadow);background:#fff}
+.vw svg{width:100%;height:auto;border-radius:12px;background:#fff;margin-bottom:16px}
+.vw h3{font-size:21px;font-weight:800}
+.vw p{margin:8px 0 14px;font-size:15.5px;color:var(--mute)}
+.vw span{margin-top:auto;font-weight:700;font-size:14.5px;color:var(--teal)}
+</style>
+<section class="sec" id="views">
+  <div class="wrap">
+    <h2>Four views, one source of truth</h2>
+    <p class="lede">Everything you'd expect from an airline ops control screen, and every number comes from one model reading one data file.</p>
+    <div class="views">
+      <a class="vw" href="app/index.html#operations">
+        <svg viewBox="0 0 240 130" aria-hidden="true"><rect width="240" height="130" fill="#f1f4f5"/><circle cx="110" cy="70" r="20" fill="#fff" stroke="#cfd8db" stroke-width="5"/><g stroke="#dfe5e7" stroke-width="5"><path d="M110 50V22M127 60l24-14M127 80l24 14M110 90v26M93 80l-24 14M93 60 69 46"/></g><g fill="#fff" stroke="#0b5b5c" stroke-width="2"><circle cx="110" cy="20" r="7"/><circle cx="153" cy="45" r="7"/><circle cx="153" cy="95" r="7"/><circle cx="110" cy="118" r="7"/><circle cx="67" cy="95" r="7" stroke="#ff6b4a"/><circle cx="67" cy="45" r="7"/></g><path d="M67 45 95 64M110 50l-15 14M95 64v8L67 95" stroke="#ff6b4a" stroke-width="2.5" fill="none"/><rect x="180" y="12" width="52" height="106" rx="8" fill="#fff"/><rect x="188" y="62" width="36" height="4" rx="2" fill="#ff8a6e"/><rect x="188" y="76" width="36" height="14" rx="2" fill="#11262a"/><rect x="8" y="10" width="34" height="18" rx="4" fill="#0b5b5c"/><rect x="46" y="10" width="34" height="18" rx="4" fill="#2a9d8f"/></svg>
+        <h3>Operations</h3><p>3D hub airport, the hold slider on a boarding pass, passengers walking to gate B33, knock-on delays and a split-flap departures board.</p><span>Open Operations →</span></a>
+      <a class="vw" href="app/index.html#overview">
+        <svg viewBox="0 0 240 130" aria-hidden="true"><rect width="240" height="130" fill="#f1f4f5"/><rect x="8" y="8" width="64" height="54" rx="6" fill="#fff"/><path d="M14 46c8-6 14 2 22-4s14-14 22-8 8 2 8 2" fill="none" stroke="#13a39a" stroke-width="2"/><rect x="8" y="68" width="64" height="54" rx="6" fill="#fff"/><g fill="#ffb19f"><rect x="14" y="100" width="5" height="16"/><rect x="22" y="96" width="5" height="20"/><rect x="30" y="86" width="5" height="30" fill="#ff6b4a"/><rect x="38" y="98" width="5" height="18"/><rect x="46" y="94" width="5" height="22"/><rect x="54" y="99" width="5" height="17"/></g><rect x="78" y="8" width="96" height="114" rx="6" fill="#fff"/><circle cx="126" cy="65" r="40" fill="none" stroke="#e7ecee" stroke-width="7"/><circle cx="126" cy="65" r="9" fill="none" stroke="#c9d2d5" stroke-width="2"/><circle cx="104" cy="88" r="12" fill="#ff6b4a" opacity=".25"/><rect x="180" y="8" width="52" height="54" rx="6" fill="#fff"/><rect x="180" y="68" width="52" height="54" rx="6" fill="#fff"/><g fill="#0b5b5c"><rect x="186" y="80" width="12" height="10" rx="2"/><rect x="200" y="80" width="12" height="10" rx="2" opacity=".5"/><rect x="214" y="80" width="12" height="10" rx="2" opacity=".75"/><rect x="186" y="94" width="12" height="10" rx="2" opacity=".4"/><rect x="200" y="94" width="12" height="10" rx="2"/><rect x="214" y="94" width="12" height="10" rx="2" opacity=".6"/></g></svg>
+        <h3>Overview</h3><p>A top-down airside map plus four weeks of on-time, missed connections, stands, departures and transfers, filterable by period and airline.</p><span>Open Overview →</span></a>
+      <a class="vw" href="app/index.html#analytics">
+        <svg viewBox="0 0 240 130" aria-hidden="true"><rect width="240" height="130" fill="#f1f4f5"/><rect x="8" y="8" width="70" height="114" rx="6" fill="#fff"/><text x="16" y="38" font-family="Manrope" font-size="22" font-weight="300" fill="#11262a">49%</text><g><rect x="16" y="52" width="50" height="4" rx="2" fill="#ff8a6e"/><rect x="16" y="62" width="20" height="4" rx="2" fill="#0b5b5c"/><rect x="16" y="72" width="18" height="4" rx="2" fill="#0b5b5c"/></g><rect x="16" y="88" width="9" height="28" fill="#0b5b5c"/><rect x="29" y="100" width="9" height="16" fill="#ff8a6e"/><rect x="42" y="108" width="9" height="8" fill="#ff8a6e"/><rect x="84" y="8" width="148" height="70" rx="6" fill="#fff"/><g fill="none" stroke="#1d8f87" stroke-width="2" opacity=".7"><path d="M110 60Q158 0 206 60"/><path d="M110 60Q140 22 170 60"/><path d="M150 62Q178 30 206 60" stroke="#ff6b4a"/></g><rect x="84" y="84" width="148" height="38" rx="6" fill="#fff"/><g fill="#0b5b5c"><rect x="92" y="92" width="10" height="9" opacity=".2"/><rect x="104" y="92" width="10" height="9" opacity=".5"/><rect x="116" y="92" width="10" height="9" opacity=".8"/><rect x="128" y="92" width="10" height="9" opacity=".4"/><rect x="92" y="104" width="10" height="9" opacity=".6"/><rect x="104" y="104" width="10" height="9"/><rect x="116" y="104" width="10" height="9" opacity=".3"/><rect x="128" y="104" width="10" height="9" opacity=".7"/></g></svg>
+        <h3>Analytics</h3><p>Where delay comes from and how it fades, transfer arcs drawn in 3D, an on-time heatmap and every past hold with its sweet spot.</p><span>Open Analytics →</span></a>
+      <a class="vw" href="app/index.html#how">
+        <svg viewBox="0 0 240 130" aria-hidden="true"><rect width="240" height="130" fill="#f1f4f5"/><rect x="8" y="8" width="224" height="114" rx="6" fill="#fff"/><g><rect x="22" y="80" width="7" height="26" fill="#ff6b4a"/><rect x="31" y="100" width="7" height="6" fill="#1d8f87"/><rect x="44" y="60" width="7" height="46" fill="#ff6b4a"/><rect x="53" y="100" width="7" height="6" fill="#1d8f87"/><rect x="66" y="40" width="7" height="66" fill="#ff6b4a"/><rect x="75" y="100" width="7" height="6" fill="#1d8f87"/><rect x="88" y="70" width="7" height="36" fill="#ff6b4a"/><rect x="97" y="100" width="7" height="6" fill="#1d8f87"/><rect x="110" y="94" width="7" height="12" fill="#ff6b4a"/><rect x="119" y="98" width="7" height="8" fill="#1d8f87"/><rect x="141" y="97" width="7" height="9" fill="#1d8f87"/><rect x="163" y="96" width="7" height="10" fill="#1d8f87"/><rect x="185" y="95" width="7" height="11" fill="#1d8f87"/><rect x="207" y="95" width="7" height="11" fill="#1d8f87"/></g><path d="M130 22v86" stroke="#11262a" stroke-dasharray="4 3"/><text x="136" y="30" font-family="Manrope" font-size="10" font-weight="700" fill="#11262a">best: 15 min</text></svg>
+        <h3>How it works</h3><p>The model in four lines, and a minute-by-minute chart of what each extra minute saves against what it costs.</p><span>Open How it works →</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.how{background:var(--soft)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+@media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr)}}
+.flow div{background:#fff;border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.flow b{display:block;font-size:36px;font-weight:700;margin:8px 0 6px;letter-spacing:-.02em}
+.flow h3{font-size:18px}
+.flow p{margin:0;color:var(--mute);font-size:15.5px}
+.curve{margin-top:16px;background:#fff;border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.rows{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:14px}
+.row .t{height:14px;background:var(--soft);border-radius:7px;overflow:hidden}
+.row .t i{display:block;height:100%;background:#c9d6d7;border-radius:7px}
+.row.best .t i{background:var(--grad)}
+.row.best{font-weight:700}
+.row span:last-child{font-family:"JetBrains Mono";font-size:12.5px;text-align:right}
+</style>
+<section class="sec how" id="how">
+  <div class="wrap">
+    <h2>One decision, three numbers, no magic</h2>
+    <p class="lede">Ops controllers make this call in a few minutes, many times a day. The dashboard slows it down so anyone can see the trade-off.</p>
+    <div class="flow">
+      <div><h3>Every minute held costs</h3><b class="grad">€85</b><p>Crew, fuel, fees and 212 people already on board. Once the next turnaround runs out of spare time, later flights leave late too, at €60 a minute.</p></div>
+      <div><h3>Every passenger left behind costs</h3><b class="grad">€340</b><p>A seat on tomorrow's flight, a hotel night, meals, and a customer who remembers.</p></div>
+      <div><h3>So stop waiting when</h3><b class="grad">it stops paying</b><p>Here that's after 15 minutes. The last straggler arrives later, but the five minutes of waiting to reach them cost more than they're worth.</p></div>
+    </div>
+    <div class="curve">
+      <h3 style="font-size:19px">Total cost by hold time</h3>
+      <div class="rows" id="rows"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.fork .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}
+@media(max-width:880px){.fork .wrap{grid-template-columns:minmax(0,1fr)}}
+.fork ol{padding-inline-start:22px;margin:24px 0 0}
+.fork li{margin-bottom:14px}
+.code{background:#0f2224;color:#eaf2f0;border-radius:18px;padding:20px;position:relative}
+.code pre{margin:0;font:14px/1.8 "JetBrains Mono",monospace;padding-right:76px;overflow-x:auto}
+.copy{position:absolute;top:12px;right:12px;background:rgb(255 255 255/.1);color:#eaf2f0;border:0;border-radius:999px;padding:8px 14px;min-height:36px;cursor:pointer;font:600 13px Manrope}
+.tree{margin-top:16px;font:13.5px/1.9 "JetBrains Mono",monospace;color:var(--mute);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.tree b{color:var(--ink);font-weight:600}
+</style>
+<section class="sec fork" id="fork">
+  <div class="wrap">
+    <div>
+      <h2>Fork it, change it, ship it</h2>
+      <p class="lede">Plain HTML and JavaScript with Three.js. No build step, no backend. MIT licence: use it in a class, a pitch or your own ops team.</p>
+      <ol>
+        <li><b>Clone the repo</b> and run any static server.</li>
+        <li><b>Edit <code>app/data.js</code></b>: flights, stands, passengers, costs, airline colours, history settings.</li>
+        <li><b>Deploy on Vercel</b>: import the repo at vercel.com/new and press Deploy. Netlify or GitHub Pages work too.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="code"><button class="copy" id="copy">Copy</button><pre id="cmd">git clone <span class="ghText">REPO_URL</span>
+cd help-people-understand
+npx serve .</pre></div>
+      <div class="tree"><b>hold-the-flight/</b><br>index.html       this page<br>app/index.html   the dashboard<br>app/data.js      every number starts here<br>app/model.js     decision maths + 4-week history<br>app/scene.js     the 3D airport<br>app/app.js       views, charts, controls</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.series{background:var(--soft)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+@media(max-width:820px){.days{grid-template-columns:minmax(0,1fr)}}
+.days div{border-radius:18px;padding:22px;background:#fff;box-shadow:var(--shadow)}
+.days div.now{background:var(--grad);color:#fff}
+.days b{font:600 13px "JetBrains Mono";opacity:.8}
+.days h3{font-size:22px;margin:8px 0 6px}
+.days p{margin:0;font-size:15.5px;opacity:.85}
+</style>
+<section class="sec series">
+  <div class="wrap">
+    <h2>Help People Understand</h2>
+    <p class="lede">One project a day. Take a dashboard or idea worth learning from, rebuild it in the open, explain how it works, and hand over the code so anyone can build on it.</p>
+    <div class="days">
+      <div class="now"><b>DAY 01 · LIVE</b><h3>Hold the Flight</h3><p>Airline ops: when should a plane wait for late passengers?</p></div>
+      <div><b>DAY 02</b><h3>Coming next</h3><p>Follow on LinkedIn to see tomorrow's project first.</p></div>
+      <div><b>YOUR IDEA</b><h3>Suggest a project</h3><p>Open an issue on GitHub with a decision you'd like explained.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.credit{padding:48px 0 30px}
+.credit p{max-width:72ch;color:var(--mute);font-size:15px;margin:0 0 10px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:600}
+</style>
+<section class="credit">
+  <div class="wrap">
+    <p><b style="color:var(--ink)">Inspired by</b> the Tarvik Airport concept by Omar Arrim (<a href="https://chartcraft.io/live/tarvik-airport">ChartCraft</a>), a Power BI and Fabric decision screen. This is an independent, open-source learning version with its own design, code and data.</p>
+    <p>Zafira Air, Aurelle Air, Talvane, Al Rimal International and every flight, passenger and cost here are fictional. Not affiliated with any airline or airport.</p>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>Built by <b>Hamza Abidi</b> · MIT licence</span>
+    <nav aria-label="Links"><a class="li" href="#">LinkedIn</a><a class="gh" href="#">GitHub</a><a href="app/index.html#operations">Live dashboard</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+  // Edit these two links once, everything on the page follows.
+  const LINKS = {
+    linkedin: "https://www.linkedin.com/in/hamza-abidi-1b817a203",
+    github: "https://github.com/hamza19988/help-people-understand"
+  };
+  document.querySelectorAll("a.li").forEach((a) => (a.href = LINKS.linkedin));
+  document.querySelectorAll("a.gh").forEach((a) => {
+    if (LINKS.github) a.href = LINKS.github;
+    else { a.href = "#fork"; a.title = "Repository link coming soon"; }
+  });
+  const repo = LINKS.github ? LINKS.github + ".git" : "https://github.com/<you>/help-people-understand.git";
+  document.querySelectorAll(".ghText").forEach((s) => (s.textContent = repo));
+
+  // Cost by hold time: same numbers as app/model.js
+  const costs = [[0, 11900, 3], [5, 10625, 8], [10, 4650, 27], [15, 2035, 37], [20, 2720, 38], [25, 3925, 38], [30, 5250, 38]];
+  document.getElementById("rows").innerHTML = costs.map(([m, c, k]) =>
+    `<div class="row${m === 15 ? " best" : ""}"><span>${m ? m + " min" : "No hold"}</span><div class="t"><i style="width:${(c / 11900) * 100}%"></i></div><span>€${c.toLocaleString("en-US")} · ${k}/38</span></div>`).join("");
+
+  const copy = document.getElementById("copy");
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(document.getElementById("cmd").textContent); copy.textContent = "Copied"; }
+    catch (e) { copy.textContent = "Select and copy"; }
+    setTimeout(() => (copy.textContent = "Copy"), 1800);
+  });
+}
+</script>
+</body>
+</html>
