@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argus AIV · Live digital twin</title>
+<meta name="claude:search" content="Live 3D digital twin of a warehouse where an AI forklift (autonomous industrial vehicle) detects people, forklifts and pallets, predicts where each person will walk and adapts its speed. Shows human detection with skeletons in a perception camera, safety fields, predicted paths, a neural network view, an event log explaining every slowdown, and a live side-by-side comparison with a classic AGV. Concept demo, fictional data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0d10;--glass:rgba(15,18,23,.72);--line:rgba(255,255,255,.09);--ink:#eef2f6;--mute:#93a0b0;--faint:#5d6876;--orange:#ff6a1a;--cyan:#22d3ee;--person:#ff4d6d;--amber:#fbbf24;--green:#22c55e;--violet:#a78bfa;--grad:linear-gradient(110deg,#ff6a1a,#ff2d55)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px/1.45 Inter,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.mono{font-family:"JetBrains Mono",monospace}
+.glass{background:var(--glass);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgb(0 0 0/.35)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#gl{position:fixed;inset:0}
+#gl canvas{display:block;touch-action:none}
+#tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;font:600 10.5px "JetBrains Mono";padding:3px 7px;border-radius:6px;background:rgba(10,12,16,.82);border:1px solid var(--c);color:#fff;translate:-50% -100%;box-shadow:0 0 18px color-mix(in srgb,var(--c) 35%,transparent)}
+.tag small{display:block;font-weight:500;color:var(--c);font-size:9.5px}
+.tag.dim{opacity:.6;border-style:dashed}
+.top{position:fixed;left:16px;right:16px;top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;text-decoration:none;color:inherit}
+.brand b{font:800 17px Sora;letter-spacing:.14em}
+.brand small{display:block;font:500 10.5px "JetBrains Mono";color:var(--mute);letter-spacing:.04em}
+.seg{display:flex;padding:4px;gap:3px}
+.seg button{border:0;background:none;border-radius:11px;padding:8px 13px;font-weight:600;color:var(--mute);min-height:36px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fff;color:#0b0d10}
+.seg.mode button[aria-pressed=true][data-mode=argus]{background:var(--grad);color:#fff}
+.seg.mode button[aria-pressed=true][data-mode=agv]{background:#cbd5e1;color:#0b0d10}
+.sp{flex:1}
+.btn{border:0;border-radius:12px;padding:9px 14px;min-height:38px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.btn.hot{background:var(--grad);border-color:transparent}
+.chk{display:flex;align-items:center;gap:7px;padding:9px 12px;font-weight:600;color:var(--mute)}
+.chk input{accent-color:var(--orange);width:15px;height:15px}
+</style>
+<div id="gl" aria-label="3D digital twin of the warehouse. Drag to orbit when the camera is on Orbit."></div>
+<div id="tags"></div>
+<header class="top">
+  <a class="brand glass" href="../index.html" title="Argus product page">
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="ag" x1="0" x2="1"><stop offset="0" stop-color="#ff6a1a"/><stop offset="1" stop-color="#ff2d55"/></linearGradient></defs><path d="M2 16C6 8 11 5 16 5s10 3 14 11c-4 8-9 11-14 11S6 24 2 16Z" fill="none" stroke="url(#ag)" stroke-width="2.4"/><circle cx="16" cy="16" r="5.5" fill="url(#ag)"/><circle cx="16" cy="16" r="2" fill="#0b0d10"/><circle cx="18" cy="14" r="1" fill="#fff"/></svg>
+    <span><b>ARGUS</b><small>AIV-01 · LIVE DIGITAL TWIN</small></span>
+  </a>
+  <div class="seg mode glass" role="group" aria-label="Which vehicle drives">
+    <button data-mode="argus" aria-pressed="true">Argus AI</button><button data-mode="agv" aria-pressed="false">Classic AGV</button>
+  </div>
+  <label class="chk glass"><input type="checkbox" id="ghost" checked> Show the other vehicle as a ghost</label>
+  <span class="sp"></span>
+  <div class="seg glass" role="group" aria-label="Camera" id="cams">
+    <button data-cam="chase" aria-pressed="true">Chase</button><button data-cam="orbit" aria-pressed="false">Orbit</button><button data-cam="top" aria-pressed="false">Top</button><button data-cam="vision" aria-pressed="false">Vision</button>
+  </div>
+  <div class="seg glass" role="group" aria-label="Speed" id="speeds">
+    <button data-s="1" aria-pressed="true">1×</button><button data-s="2" aria-pressed="false">2×</button><button data-s="4" aria-pressed="false">4×</button>
+  </div>
+  <button class="btn glass" id="pause" aria-label="Pause">❚❚</button>
+  <button class="btn hot" id="spawn">＋ Drop a person in front</button>
+</header>
+
+<style>
+.left{position:fixed;left:16px;top:84px;width:318px;padding:14px 16px;max-height:calc(100vh - 190px);overflow:auto}
+.h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.h b{font:700 13px Sora}
+.h span{font:10.5px "JetBrains Mono";color:var(--mute)}
+.cmp{width:100%;border-collapse:collapse;margin-top:10px}
+.cmp th{font:600 10px "JetBrains Mono";color:var(--mute);text-align:right;padding:0 0 6px;letter-spacing:.05em}
+.cmp th:first-child{text-align:left}
+.cmp td{padding:6px 0;border-top:1px solid var(--line);font-size:12px}
+.cmp td:nth-child(2),.cmp td:nth-child(3){text-align:right;font:600 12.5px "JetBrains Mono"}
+.cmp td:nth-child(2){color:#ffb08a}
+.cmp tr.win td:nth-child(2)::after{content:" ▲";color:var(--green);font-size:9px}
+.note{font-size:10.5px;color:var(--faint);margin-top:8px}
+.bar2{height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin-top:4px;position:relative;overflow:hidden}
+.bar2 i{position:absolute;inset:0 auto 0 0;background:var(--grad);border-radius:2px}
+</style>
+<aside class="left glass" id="left">
+  <div class="h"><b>Same shift, two vehicles</b><span id="shiftT">00:00</span></div>
+  <p class="note" style="margin:4px 0 0">Both drive the same route at the same time, with the same people. You watch one; the other runs as a ghost.</p>
+  <table class="cmp" id="cmp"><thead><tr><th></th><th>ARGUS</th><th>AGV</th></tr></thead><tbody></tbody></table>
+  <p class="note">The AGV uses laser safety fields and the fixed slow zones such vehicles are usually given in shared areas. Fictional site and data.</p>
+</aside>
+
+<style>
+.right{position:fixed;right:16px;top:84px;width:340px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 84px - 244px)}
+.neural{padding:12px 14px}
+#nn{width:100%;height:210px;display:block;margin-top:6px}
+.heads{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:6px}
+.heads span{font:600 9.5px "JetBrains Mono";text-align:center;padding:4px 0;border-radius:6px;background:rgba(255,255,255,.05);color:var(--faint);transition:all .25s}
+.heads span.on{color:#fff;background:color-mix(in srgb,var(--c) 30%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--c) 45%,transparent)}
+.neural{position:relative}
+.neural .off{display:none;position:absolute;inset:40px 14px 14px;place-items:center;text-align:center;font:600 12px Inter;color:#cbd5e1;background:rgba(11,13,16,.72);border-radius:12px}
+body.agv .neural .off{display:grid}
+.log{padding:12px 14px;flex:1;min-height:150px;overflow:hidden;display:flex;flex-direction:column}
+#events{list-style:none;margin:8px 0 0;padding:0;overflow:auto;flex:1}
+#events li{display:grid;grid-template-columns:44px 8px minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:11.5px;animation:in .35s both}
+@keyframes in{from{opacity:0;transform:translateX(8px)}}
+#events li em{font:10.5px "JetBrains Mono";color:var(--faint);font-style:normal}
+#events li i{width:8px;height:8px;border-radius:50%;margin-top:4px;background:var(--c)}
+</style>
+<aside class="right" id="right">
+  <div class="glass neural">
+    <div class="h"><b>Neural perception stack</b><span id="fps">— fps</span></div>
+    <canvas id="nn" aria-label="Animated diagram of the neural network: four dome cameras feed an encoder, a bird's-eye fusion layer and five heads"></canvas>
+    <div class="off">Classic AGV: no neural perception.<br>It reacts to laser fields only.</div>
+    <div class="heads" id="heads"><span style="--c:#ff4d6d" data-h="detect">DETECT</span><span style="--c:#22d3ee" data-h="pose">POSE</span><span style="--c:#fbbf24" data-h="intent">INTENT</span><span style="--c:#22c55e" data-h="context">CONTEXT</span><span style="--c:#a78bfa" data-h="pallet">PALLET</span></div>
+  </div>
+  <div class="glass log"><div class="h"><b>Why it moved like that</b><span id="logMode">ARGUS</span></div><ul id="events" aria-live="polite"></ul></div>
+</aside>
+
+<style>
+.bottom{position:fixed;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;gap:16px;padding:10px 18px;max-width:calc(100vw - 32px)}
+.spd{font:700 30px Sora;letter-spacing:-.02em;min-width:92px}
+.spd small{font:500 11px "JetBrains Mono";color:var(--mute);margin-left:4px}
+.gauge{width:120px;height:6px;border-radius:3px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}
+.gauge i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--green);transition:width .15s,background .3s}
+.state{max-width:440px}
+.state b{display:block;font:600 13.5px Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.state span{font:10.5px "JetBrains Mono";color:var(--mute)}
+.chip{font:700 10px "JetBrains Mono";padding:4px 9px;border-radius:999px;background:var(--c);color:#0b0d10;white-space:nowrap}
+.pip{position:fixed;right:16px;bottom:16px;width:340px;height:210px;border-radius:14px;overflow:hidden;border:1px solid rgba(34,211,238,.35);box-shadow:0 0 40px rgb(34 211 238/.15),0 20px 50px rgb(0 0 0/.4);pointer-events:none}
+#pipc{position:absolute;inset:0;width:100%;height:100%}
+.pip .lab{position:absolute;left:10px;top:8px;font:600 10px "JetBrains Mono";color:var(--cyan);letter-spacing:.08em}
+body.vision .pip{inset:0;width:auto;height:auto;border-radius:0;border:0}
+body.vision .left,body.vision .right{opacity:.25}
+@media(max-width:1300px){.right{width:300px}.left{width:280px}}
+@media(max-width:1100px){.left{display:none}.right .neural{display:none}}
+@media(max-width:820px){.right{display:none}.pip{width:220px;height:140px;bottom:96px}.bottom{left:16px;right:16px;translate:none;gap:10px;padding:10px 12px}.spd{font-size:24px;min-width:70px}.state b{font-size:12.5px}.state span{display:none}.chip{font-size:9px;padding:3px 7px}.gauge{display:none}.top{gap:6px}.chk,#speeds{display:none}.brand small{display:none}}
+</style>
+<div class="bottom glass" id="bottom">
+  <div class="spd"><span id="spd">0.0</span><small>m/s</small></div>
+  <div class="gauge" aria-hidden="true"><i id="gauge"></i></div>
+  <div class="state"><b id="state">Starting up</b><span id="sub">Argus perception · 0 objects</span></div>
+  <span class="chip" id="chip" style="--c:#22c55e">MOVING</span>
+</div>
+<div class="pip" id="pip"><canvas id="pipc"></canvas><span class="lab">ARGUS VISION · DOME CAM 1</span></div>
+
+<script src="data.js"></script>
+<script src="sim.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
