@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hold the Flight · Glass Cockpit</title>
-<meta name="claude:search" content="Project page for Hold the Flight, an open-source airport operations dashboard that shows how an airline decides how long to hold a departing flight for late connecting passengers. White product landing page with a live embedded 3D dashboard, the decision in numbers, the four views, how the model works and steps to fork and deploy. Day 1 of the Glass Cockpit open-source series, with an AI copilot section.">
-<meta name="description" content="Should the plane wait? An open-source 3D airport dashboard built around one airline decision. Day 01 of Glass Cockpit.">
+<meta name="claude:search" content="Project page for Hold the Flight, a free airport operations dashboard that shows how an airline decides how long to hold a departing flight for late connecting passengers. White product landing page with a live embedded 3D dashboard, the decision in numbers, the four views, how the model works and how to ask for the free source code. Day 1 of the Glass Cockpit series, with an AI copilot section.">
+<meta name="description" content="Should the plane wait? A free 3D airport dashboard built around one airline decision. Day 01 of Glass Cockpit.">
 <meta property="og:title" content="Hold the Flight: should the plane wait?">
-<meta property="og:description" content="An open-source 3D airport dashboard built around one airline decision. Day 01 of Glass Cockpit.">
+<meta property="og:description" content="A free 3D airport dashboard built around one airline decision. Day 01 of Glass Cockpit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -49,8 +49,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
       <a href="#ai">AI Copilot</a>
       <a href="#views">What's inside</a>
       <a href="#how">How it decides</a>
-      <a href="#fork">Fork it</a>
-      <a class="gh" href="#">GitHub</a>
+      <a href="#fork">Source code</a>
       <a class="li" href="#">LinkedIn</a>
     </nav>
   </div>
@@ -73,17 +72,17 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 </style>
 <section class="hero" id="top">
   <div class="wrap">
-    <span class="day"><b></b>Glass Cockpit · Day 01 · open source</span>
+    <span class="day"><b></b>Glass Cockpit · Day 01 · free source code</span>
     <h1>Should the plane <span class="grad">wait?</span></h1>
     <p>A full airport operations dashboard built around one decision. 38 passengers are running late for flight ZF 322 to Lisbon. Hold it, and for how long? Drag the slider, watch them run for the gate, and see why <b style="color:var(--ink)">15 minutes</b> is the cheapest answer.</p>
     <div class="ctas">
       <a class="btn main" href="app/index.html#operations">Open the live dashboard →</a>
-      <a class="btn alt gh" href="#">Get the code on GitHub</a>
+      <a class="btn alt li" href="#">Ask for the source code, free</a>
     </div>
     <p class="note">Zafira Air and Al Rimal International are made up. The maths is real.</p>
   </div>
   <div class="frame" id="demo">
-    <div class="win"><div class="bar"><i></i><i></i><i></i><span>glass-cockpit · hold-the-flight · Operations</span></div><iframe src="app/index.html#operations" title="Hold the Flight live dashboard" loading="eager"></iframe></div>
+    <div class="win"><div class="bar"><i></i><i></i><i></i><span>glass cockpit · hold-the-flight · Operations</span></div><iframe src="app/index.html#operations" title="Hold the Flight live dashboard" loading="eager"></iframe></div>
   </div>
 </section>
 
@@ -158,7 +157,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
         <div><i>F</i><p style="margin:0"><b>Follows</b><span>A monitor agent watches the plan minute by minute: landings, the last passenger at the gate, door close, pushback.</span></p></div>
       </div>
       <div class="apibox"><b>This part needs an API.</b> On this page the agents run in demo mode, on the same model as the dashboard, so the numbers are exact but no AI is called. Deploy on Vercel and add <code>ANTHROPIC_API_KEY</code>, and the included <code>api/recommend.js</code> runs the same network with real Claude calls. For a real airport you'd also connect live flight-ops and passenger feeds.</div>
-      <div class="ctas" style="justify-content:flex-start;margin-top:22px"><a class="btn main" href="app/index.html#copilot">Open the AI Copilot →</a><a class="btn alt" href="#fork">How to connect the API</a></div>
+      <div class="ctas" style="justify-content:flex-start;margin-top:22px"><a class="btn main" href="app/index.html#copilot">Open the AI Copilot →</a><a class="btn alt li" href="#">Ask for the source code</a></div>
     </div>
     <div class="netcard">
       <svg id="netL" viewBox="0 0 560 420" role="img" aria-label="Diagram: data feeds flow into an orchestrator agent, which spawns specialist agents and sub-agents that feed a decision"></svg>
@@ -230,24 +229,30 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .copy{position:absolute;top:12px;right:12px;background:rgb(255 255 255/.1);color:#eaf2f0;border:0;border-radius:999px;padding:8px 14px;min-height:36px;cursor:pointer;font:600 13px Manrope}
 .tree{margin-top:16px;font:13.5px/1.9 "JetBrains Mono",monospace;color:var(--mute);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
 .tree b{color:var(--ink);font-weight:600}
+.ask{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:26px;padding:20px 22px;border-radius:20px;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;border:2px solid transparent;box-shadow:var(--shadow)}
+.ask b{display:block;font-size:19px}
+.ask span{font-size:15px;color:var(--mute)}
 </style>
 <section class="sec fork" id="fork">
   <div class="wrap">
     <div>
-      <h2>Fork it, change it, ship it</h2>
-      <p class="lede">Plain HTML and JavaScript with Three.js. No build step, no backend. MIT licence: use it in a class, a pitch or your own ops team.</p>
+      <h2>Get the full source code, free</h2>
+      <p class="lede">Plain HTML and JavaScript with Three.js. No build step, no backend. Use it in a class, a pitch or your own ops team. Just ask and I'll send it to you.</p>
+      <div class="ask">
+        <div><b>Ask for the source code</b><span>Send me a message on LinkedIn and I'll share the full project with you, for free.</span></div>
+        <a class="btn main li" href="#">Ask on LinkedIn →</a>
+      </div>
+      <h3 style="font-size:19px;margin-top:30px">Once you have it</h3>
       <ol>
-        <li><b>Clone the repo</b> and run any static server.</li>
+        <li><b>Run it</b> with any static server.</li>
         <li><b>Edit <code>app/data.js</code></b>: flights, stands, passengers, costs, airline colours, history settings.</li>
-        <li><b>Deploy on Vercel</b>: import the repo at vercel.com/new and press Deploy. Netlify or GitHub Pages work too, without the AI function.</li>
+        <li><b>Deploy on Vercel</b> (or Netlify) in a few clicks.</li>
         <li><b>Turn on live AI agents</b>: in Vercel → Settings → Environment Variables add <code>ANTHROPIC_API_KEY</code>. The included <code>api/recommend.js</code> then runs the copilot's agent network with the Claude API. The key never reaches the browser.</li>
       </ol>
     </div>
     <div>
-      <div class="code"><button class="copy" id="copy">Copy</button><pre id="cmd">git clone <span class="ghText">REPO_URL</span>
-cd glass-cockpit
-npx serve .</pre></div>
-      <div class="tree"><b>hold-the-flight/</b><br>index.html       this page<br>app/index.html   the dashboard<br>app/data.js      every number starts here<br>app/model.js     decision maths + 4-week history<br>app/scene.js     the 3D airport<br>app/copilot.js   AI Copilot: agent network<br>app/app.js       views, charts, controls<br><b>api/recommend.js</b> live agents (Claude API)</div>
+      <div class="tree" style="margin-top:0"><b>What you get</b><br><br><b>hold-the-flight/</b><br>index.html       this page<br>app/index.html   the dashboard<br>app/data.js      every number starts here<br>app/model.js     decision maths + 4-week history<br>app/scene.js     the 3D airport<br>app/copilot.js   AI Copilot: agent network<br>app/app.js       views, charts, controls<br><b>api/recommend.js</b> live agents (Claude API)</div>
+      <div class="code" style="margin-top:16px"><button class="copy" id="copy">Copy</button><pre id="cmd">npx serve .</pre></div>
     </div>
   </div>
 </section>
@@ -269,7 +274,7 @@ npx serve .</pre></div>
     <div class="days">
       <div class="now"><b>DAY 01 · LIVE</b><h3>Hold the Flight</h3><p>Airline ops: when should a plane wait for late passengers?</p></div>
       <div><b>DAY 02</b><h3>Coming next</h3><p>Follow on LinkedIn to see tomorrow's project first.</p></div>
-      <div><b>YOUR IDEA</b><h3>Suggest a project</h3><p>Open an issue on GitHub with a decision you'd like explained.</p></div>
+      <div><b>YOUR IDEA</b><h3>Suggest a project</h3><p>Message me on LinkedIn with a decision you'd like explained.</p></div>
     </div>
   </div>
 </section>
@@ -283,31 +288,22 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:600}
 </style>
 <section class="credit">
   <div class="wrap">
-    <p><b style="color:var(--ink)">Inspired by</b> the Tarvik Airport concept by Omar Arrim (<a href="https://chartcraft.io/live/tarvik-airport">ChartCraft</a>), a Power BI and Fabric decision screen. This is an independent, open-source learning version with its own design, code and data.</p>
+    <p><b style="color:var(--ink)">Inspired by</b> the Tarvik Airport concept by Omar Arrim (<a href="https://chartcraft.io/live/tarvik-airport">ChartCraft</a>), a Power BI and Fabric decision screen. This is an independent learning version with its own design, code and data.</p>
     <p>Zafira Air, Aurelle Air, Talvane, Al Rimal International and every flight, passenger and cost here are fictional. Not affiliated with any airline or airport.</p>
   </div>
 </section>
 <footer>
   <div class="wrap">
-    <span>Built by <b>Hamza Abidi</b> · MIT licence</span>
-    <nav aria-label="Links"><a class="li" href="#">LinkedIn</a><a class="gh" href="#">GitHub</a><a href="app/index.html#operations">Live dashboard</a></nav>
+    <span>Built by <b>Hamza Abidi</b></span>
+    <nav aria-label="Links"><a class="li" href="#">LinkedIn</a><a class="li" href="#">Ask for the source code</a><a href="app/index.html#operations">Live dashboard</a></nav>
   </div>
 </footer>
 
 <script>
 {
-  // Edit these two links once, everything on the page follows.
-  const LINKS = {
-    linkedin: "https://www.linkedin.com/in/hamza-abidi-1b817a203",
-    github: "https://github.com/hamza19988/glass-cockpit"
-  };
-  document.querySelectorAll("a.li").forEach((a) => (a.href = LINKS.linkedin));
-  document.querySelectorAll("a.gh").forEach((a) => {
-    if (LINKS.github) a.href = LINKS.github;
-    else { a.href = "#fork"; a.title = "Repository link coming soon"; }
-  });
-  const repo = LINKS.github ? LINKS.github + ".git" : "https://github.com/<you>/glass-cockpit.git";
-  document.querySelectorAll(".ghText").forEach((s) => (s.textContent = repo));
+  // Every "LinkedIn" and "Ask for the source code" link goes here.
+  const LINKEDIN = "https://www.linkedin.com/in/hamza-abidi-1b817a203";
+  document.querySelectorAll("a.li").forEach((a) => { a.href = LINKEDIN; a.target = "_blank"; a.rel = "noopener"; });
 
   // Cost by hold time: same numbers as app/model.js
   const costs = [[0, 11900, 3], [5, 10625, 8], [10, 4650, 27], [15, 2035, 37], [20, 2720, 38], [25, 3925, 38], [30, 5250, 38]];
