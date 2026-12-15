@@ -4,6 +4,7 @@
   and draws the four views. The 3D airport lives in scene.js.
 */
 import { SAT_ANGLE, STATUS_COLOR } from "./scene.js";
+import { initCopilot } from "./copilot.js";
 
 const D = window.HPU_DATA;
 const M = window.HPU_MODEL;
@@ -30,7 +31,7 @@ let scene = null, scene2 = null, THREE = null, Orbit = null;
    ========================================================= */
 function route() {
   const v = (location.hash || "#operations").slice(1);
-  const name = ["overview", "operations", "analytics", "how"].includes(v) ? v : "operations";
+  const name = ["copilot", "overview", "operations", "analytics", "how"].includes(v) ? v : "operations";
   document.querySelectorAll(".view").forEach((s) => s.classList.toggle("on", s.id === "v-" + name));
   document.querySelectorAll(".tabs a").forEach((a) => (a.dataset.v === name ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   requestAnimationFrame(() => {
@@ -38,6 +39,7 @@ function route() {
     if (name === "overview") drawOverview();
     if (name === "analytics") { drawAnalytics(); ensureScene2(); }
     if (name === "how") drawHow();
+    if (name === "copilot" && copilot) copilot.show();
   });
 }
 window.addEventListener("hashchange", route);
@@ -247,8 +249,9 @@ function drawClock() {
 }
 
 /* controls */
-$("hold").addEventListener("input", (e) => { S.hold = +e.target.value; if (scene) scene.setHold(S.hold); drawOps(); if ($("v-how").classList.contains("on")) drawHow(); });
-$("useBest").addEventListener("click", () => { S.hold = BEST.hold; if (scene) scene.setHold(S.hold); drawOps(); });
+function applyHold(h) { S.hold = h; if (scene) scene.setHold(S.hold); drawOps(); if (copilot) copilot.holdChanged(); }
+$("hold").addEventListener("input", (e) => { applyHold(+e.target.value); if ($("v-how").classList.contains("on")) drawHow(); });
+$("useBest").addEventListener("click", () => applyHold(BEST.hold));
 $("scrub").min = T0; $("scrub").max = T1; $("scrub").step = 0.5;
 $("scrub").addEventListener("input", (e) => { stop(); setTime(+e.target.value); });
 function setTime(t) {
@@ -267,6 +270,7 @@ document.querySelectorAll(".cams [data-cam]").forEach((b) => b.addEventListener(
   document.querySelectorAll(".cams [data-cam]").forEach((x) => x.setAttribute("aria-pressed", x === b));
   if (scene) scene.view(S.cam);
 }));
+$("aiPlay").addEventListener("click", () => $("play").click());
 $("zIn").addEventListener("click", () => scene && scene.zoom(0.8));
 $("zOut").addEventListener("click", () => scene && scene.zoom(1.25));
 $("reset").addEventListener("click", () => {
@@ -286,6 +290,8 @@ function tick(now) {
     lastQ = q;
     drawClock();
     if ($("v-operations").classList.contains("on")) { drawGate(); drawBoard(); drawKpis(); }
+    if (copilot) copilot.tick();
+    $("aiPlay").textContent = S.playing ? "❚❚ Pause" : "▶ Play";
   }
   requestAnimationFrame(tick);
 }
@@ -567,6 +573,7 @@ const roCharts = new ResizeObserver(() => {
 });
 roCharts.observe(document.body);
 
+const copilot = initCopilot({ D, M, CURVE, BEST, PAX, getState: () => S, setHold: (h) => applyHold(h) });
 setTime(S.t);
 route();
 

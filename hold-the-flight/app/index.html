@@ -54,6 +54,7 @@ svg .lbl{font:600 11px Manrope;fill:var(--ink)}
     <span><b>Al Rimal International</b><small>RML · RING TERMINAL · SIX SATELLITES</small></span>
   </a>
   <nav class="tabs" aria-label="Views">
+    <a href="#copilot" data-v="copilot" class="aitab">AI Copilot</a>
     <a href="#overview" data-v="overview">Overview</a>
     <a href="#operations" data-v="operations">Operations</a>
     <a href="#analytics" data-v="analytics">Analytics</a>
@@ -66,6 +67,142 @@ svg .lbl{font:600 11px Manrope;fill:var(--ink)}
 </header>
 
 <main>
+<!-- =================== AI COPILOT =================== -->
+<style>
+.aitab::before{content:"✦ ";background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cohead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:8px 0 16px}
+.cohead h1{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em}
+.cohead p{margin:6px 0 0;color:var(--mute);max-width:72ch}
+.mode{display:inline-flex;align-items:center;gap:6px;font:600 11px "JetBrains Mono";padding:6px 12px;border-radius:999px;background:#fff6e5;color:#9a6a12;border:1px solid #f1dfb8}
+.mode::before{content:"";width:7px;height:7px;border-radius:50%;background:#e6b35a}
+.mode.live{background:#e9f7f4;color:#0b5b5c;border-color:#bfe5df}.mode.live::before{background:#13a39a}
+.cogrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px}
+.cogrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:1180px){.cogrid,.cogrid2{grid-template-columns:minmax(0,1fr)}}
+.net{padding:16px 18px 10px;position:relative}
+.netbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.netbar .btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn.grad{background:var(--grad);color:#fff}
+.btn[aria-pressed=true]{background:#fff0ec;color:var(--coral)}
+.btn:disabled{opacity:.6;cursor:default}
+#aiNet{width:100%;height:auto;display:block;margin-top:6px}
+#aiNet .col{font:600 9.5px "JetBrains Mono";fill:#a3afb2;letter-spacing:.08em}
+#aiNet .edge{fill:none;stroke:#e8edee;transition:stroke .5s,opacity .5s;opacity:.0}
+#aiNet .edge.on{stroke:#b9d9d5;opacity:1}
+#aiNet #aiEdges .edge:not(.sp){opacity:.55}
+#aiNet #aiEdges .edge:not(.sp).on{opacity:1}
+#aiNet .node{opacity:0;transform:scale(.3);transition:opacity .45s,transform .55s cubic-bezier(.2,1.4,.4,1)}
+#aiNet .node.on{opacity:1;transform:none}
+#aiNet .core{fill:#fff;stroke:var(--c);stroke-width:2.2;transition:fill .4s}
+#aiNet .node.done .core{fill:var(--c)}
+#aiNet .ini{font:800 11px Manrope;fill:var(--c);text-anchor:middle;transition:fill .4s}
+#aiNet .orch .ini,#aiNet .dec .ini{font-size:15px}
+#aiNet .node.done .ini{fill:#fff}
+#aiNet .nm{font:700 12px Manrope;fill:#11262a}
+#aiNet .nt{font:10px "JetBrains Mono";fill:#7c8b8f}
+#aiNet .nt.sb{font-weight:600;fill:#3d4f52}
+#aiNet .halo{fill:none;stroke:var(--c);stroke-width:1.5;opacity:.25}
+#aiNet .node.busy .halo,#aiNet .node.busy .core{animation:breathe 1s ease-in-out infinite}
+@keyframes breathe{50%{stroke-width:5;stroke-opacity:.5}}
+#aiNet .tick{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+#aiNet .node.done .tick{opacity:0}
+#aiNet .sub.done .tick{opacity:1;stroke:#fff}
+#aiNet .glow{opacity:0;transition:opacity .8s}#aiNet .glow.on{opacity:1}
+.rec{padding:20px;position:relative;overflow:hidden}
+.rec.wait>*:not(.waitmsg){filter:blur(5px);opacity:.35;pointer-events:none}
+.waitmsg{display:none}
+.rec.wait .waitmsg{display:grid;place-items:center;position:absolute;inset:0;font:600 13px Manrope;color:var(--mute);z-index:2}
+.rec .ey{font:600 10px "JetBrains Mono";letter-spacing:.08em;color:var(--teal2);display:flex;justify-content:space-between}
+.rec h2{font-size:28px;letter-spacing:-.02em;margin:8px 0 14px}
+.rec h2 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.keys div{background:#f5f8f8;border-radius:12px;padding:10px 12px}
+.keys b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.keys b small{font-size:12px;color:var(--mute);font-weight:500}
+.keys span{font-size:11px;color:var(--mute)}
+.rec h3{font:600 10px "JetBrains Mono";letter-spacing:.08em;color:var(--mute);margin:16px 0 6px}
+.rec ul{margin:0;padding-inline-start:18px;font-size:13px}
+.rec li{margin:4px 0}
+.alts{width:100%;border-collapse:collapse;font:12px "JetBrains Mono"}
+.alts td{padding:5px 4px;border-bottom:1px solid #f0f3f4}
+.alts td:last-child{width:34%}
+.alts td i{display:block;height:6px;border-radius:3px;background:#d7e3e4}
+.alts tr.b td{font-weight:700;color:var(--ink)}
+.alts tr.b td i{background:var(--grad)}
+.acts{list-style:none;padding:0!important}
+.acts li{display:flex;gap:8px;align-items:flex-start}
+.acts input{accent-color:var(--teal);margin-top:3px;width:16px;height:16px}
+.recbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.recnote{font-size:11.5px;color:var(--mute);margin-top:8px}
+.trace{height:360px;overflow:auto;font:11.5px/1.45 "JetBrains Mono";margin-top:10px;padding-inline-end:6px}
+.tr-row{display:grid;grid-template-columns:40px auto minmax(0,1fr);gap:8px;padding:5px 0;border-bottom:1px dashed #edf1f2;animation:pop .35s both}
+.tr-t{color:#a3afb2}
+.tr-a{color:var(--c);font-weight:600;white-space:nowrap}
+.tr-row.dim .tr-x{color:#a3afb2}
+.tr-row.hl .tr-x{color:var(--ink);font-weight:600}
+.follow{list-style:none;margin:10px 0 0;padding:0;font-size:12.5px;max-height:360px;overflow:auto}
+.follow li{display:grid;grid-template-columns:40px 12px minmax(0,1fr);gap:8px;padding:6px 0;color:#a3afb2;position:relative}
+.follow li.past{color:var(--ink)}
+.follow li.next{color:var(--ink);background:#fff4f1;border-radius:8px}
+.follow li b{font-weight:700}
+.follow li em{font-style:normal;color:var(--coral);font-weight:600}
+.ft{font:11px "JetBrains Mono";padding-top:1px}
+.fd{width:9px;height:9px;border-radius:50%;margin-top:4px;border:2px solid var(--c);background:#fff}
+.follow li.past .fd{background:var(--c)}
+.real ol{margin:10px 0 0;padding-inline-start:18px;font-size:13px}
+.real li{margin:8px 0}
+.real code{font:11.5px "JetBrains Mono";background:#f2f5f6;border-radius:5px;padding:1px 5px}
+.real pre{background:#0f2224;color:#e6f1ef;border-radius:12px;padding:12px 14px;font:11px/1.6 "JetBrains Mono";overflow-x:auto;margin:10px 0}
+.api-out{white-space:pre-wrap;font:11.5px/1.5 "JetBrains Mono";background:#f5f8f8;border-radius:10px;padding:10px 12px;margin-top:10px;min-height:20px}
+.api-out.ok{background:#e9f7f4;color:#0b5b5c}.api-out.err{background:#fff4f1;color:#b2412a}
+.api-out:empty{display:none}
+</style>
+<section class="view" id="v-copilot">
+  <div class="cohead">
+    <div><h1>AI Copilot: a team of agents behind one decision</h1><p>An orchestrator reads the airport's data, spawns specialist agents, they spawn their own sub-agents, and a synthesizer turns every finding into one recommendation. A monitor agent then follows the plan minute by minute.</p></div>
+    <span class="mode" id="aiMode">Demo mode · simulated agents · no API</span>
+  </div>
+  <div class="cogrid">
+    <div class="card net">
+      <div class="netbar"><div><div class="ttl">Agent network</div><div class="sub">1 orchestrator · 6 specialists · 8 sub-agents · 1 synthesizer</div></div>
+        <div class="btns"><button class="btn grad" id="aiRun">▶ Run analysis</button><button class="btn" id="aiFollowBtn" aria-pressed="true">● Following ZF 322</button></div></div>
+      <svg id="aiNet" viewBox="0 0 1000 640" role="img" aria-label="Animated diagram of an orchestrator agent spawning specialist agents and sub-agents that feed a decision"></svg>
+    </div>
+    <aside class="card rec wait" id="aiRec">
+      <div class="waitmsg">Agents are working…</div>
+      <div class="ey"><span>AI RECOMMENDATION</span><span>ZF 322 · B33</span></div>
+      <h2 id="aiHead"></h2>
+      <div class="keys" id="aiKeys"></div>
+      <h3>WHY</h3><ul id="aiWhy"></ul>
+      <h3>OPTIONS THE AGENTS COMPARED</h3><table class="alts"><tbody id="aiAlts"></tbody></table>
+      <h3>ACTIONS TO APPROVE</h3><ul class="acts" id="aiActs"></ul>
+      <div class="recbtns"><button class="btn dark" id="aiApprove">Approve selected</button><button class="btn" id="aiApply"></button></div>
+      <p class="recnote" id="aiCur"></p>
+    </aside>
+  </div>
+  <div class="cogrid2">
+    <div class="card tile"><div class="lh"><div class="ttl">Agent trace</div><span class="mini">what each agent found</span></div><div class="trace" id="aiTrace" aria-live="polite"></div></div>
+    <div class="card tile"><div class="lh"><div class="ttl">Follow mode</div><span class="mini">clock <b id="aiFollowT">10:40</b> <button class="btn" id="aiPlay" style="min-height:30px;padding:5px 12px;margin-inline-start:6px">▶ Play</button></span></div><ul class="follow" id="aiFollow"></ul></div>
+    <div class="card tile real">
+      <div class="ttl">Make it real: this part needs an API</div>
+      <p class="sub" style="margin:6px 0 0">Right now every agent runs in your browser on the same model as the rest of the dashboard, so the numbers are exact but no AI is thinking. To run real agents:</p>
+      <ol>
+        <li><b>An AI model API.</b> The repo ships <code>api/recommend.js</code>, a serverless function that calls the Claude API: the orchestrator plans, specialist agents run in parallel, a synthesizer writes the decision.</li>
+        <li><b>A key, kept on the server.</b> In Vercel → Settings → Environment Variables, add <code>ANTHROPIC_API_KEY</code>. Never put a key in the browser.</li>
+        <li><b>Live data feeds.</b> Swap <code>data.js</code> for real sources: flight ops (on-block times), passenger connection lists, gate positions, crew rotations, ATC slots.</li>
+        <li><b>Events for follow mode.</b> A webhook or WebSocket from flight ops tells the monitor agent when something moves, so the network re-plans on its own.</li>
+      </ol>
+<pre># Vercel → Settings → Environment Variables
+ANTHROPIC_API_KEY = sk-ant-…
+# optional
+ANTHROPIC_MODEL   = claude-sonnet-5-5</pre>
+      <button class="btn" id="aiTest">Test the API connection</button>
+      <div class="api-out" id="aiApiOut"></div>
+    </div>
+  </div>
+  <p class="mini" style="text-align:right;margin:10px 4px 0">● Demo agents use model.js and data.js. Live agents need the Claude API key on the server. Fictional airport, airlines and data.</p>
+</section>
+
 <!-- =================== OPERATIONS =================== -->
 <style>
 .view{display:none;max-width:1720px;margin:0 auto;padding:8px 24px 28px}

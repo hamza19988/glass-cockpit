@@ -6,7 +6,7 @@
 window.HPU_DATA = {
   meta: {
     project: "Hold the Flight",
-    series: "Help People Understand",
+    series: "Glass Cockpit",
     day: 1,
     note: "Fictional airport, airlines and data."
   },
@@ -128,6 +128,29 @@ window.HPU_DATA = {
     { time: "12:05", flight: "ZF 412", city: "Casablanca",gate: "E52" },
     { time: "12:10", flight: "ZF 168", city: "Madrid",    gate: "D41" }
   ],
+
+  // AI Copilot: the agent network shown on the "AI Copilot" tab.
+  // In demo mode the agents run in the browser on model.js (no AI call).
+  // With an API key on the server, /api/recommend runs the same network with real Claude calls.
+  ai: {
+    endpoint: "/api/recommend",
+    provider: "Claude API (Anthropic)",
+    inputs: [
+      { id: "aodb",  name: "Flight ops",       note: "schedules, on-block times" },
+      { id: "dcs",   name: "Passenger lists",  note: "who connects to what" },
+      { id: "pos",   name: "Live positions",   note: "aircraft and gates" },
+      { id: "crew",  name: "Rotations & crew", note: "what each aircraft flies next" },
+      { id: "cost",  name: "Cost model",       note: "€ per minute, € per missed pax" }
+    ],
+    specialists: [
+      { id: "conn",  name: "Connections",       color: "#13a39a", spawns: "inbound" },
+      { id: "delay", name: "Delay propagation", color: "#0b5b5c", spawns: "rotations" },
+      { id: "cost",  name: "Cost",              color: "#e6b35a", spawns: "costs" },
+      { id: "slot",  name: "Slot & ATC",        color: "#37a0d6" },
+      { id: "comms", name: "Passenger comms",   color: "#ff8a6e" },
+      { id: "mon",   name: "Monitor",           color: "#ff6b4a" }
+    ]
+  },
 
   // Settings for the generated 4-week history behind Overview and Analytics.
   // The generator is seeded, so everyone sees the same "past".
