@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold the Flight · Al Rimal International</title>
+<meta name="claude:search" content="An airport operations dashboard built around one decision: how long to hold a departing flight so late connecting passengers make it. Operations view with an orbitable 3D hub airport, KPI cards, a boarding-pass style decision panel with hold slider and cost curve, connection and knock-on delay charts and a split-flap departures board; Overview with a 2D airside map and tiles; Analytics with transfer arcs, a heatmap and hold analysis. Fictional airline ops control dashboard, open source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f5f6;--card:#fff;--ink:#11262a;--mute:#6b7b7f;--faint:#a3afb2;--line:#e7ecee;--teal:#0b5b5c;--teal2:#13a39a;--coral:#ff6b4a;--sand:#e6b35a;--sky:#37a0d6;--shadow:0 1px 2px rgb(16 38 42/.05),0 8px 24px rgb(16 38 42/.06);--grad:linear-gradient(110deg,#0b5b5c,#1d8f87 45%,#ff8a6e)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(1200px 500px at 85% -10%,rgb(255 107 74/.07),transparent 60%),radial-gradient(1000px 500px at 0% 0%,rgb(19 163 154/.07),transparent 60%),var(--bg);color:var(--ink);font:14px/1.45 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);border:1px solid rgb(16 38 42/.04)}
+.ttl{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:var(--mute)}
+.scroll{overflow-x:auto}
+svg text{font:10.5px "JetBrains Mono",monospace;fill:var(--mute)}
+svg .lbl{font:600 11px Manrope;fill:var(--ink)}
+.draw{stroke-dasharray:var(--len,2000);stroke-dashoffset:var(--len,2000);animation:draw 1.4s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:14px 24px 6px;max-width:1720px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.brand small{display:block;font:500 10.5px "JetBrains Mono";color:var(--mute);letter-spacing:.06em}
+.tabs{display:flex;gap:26px}
+.tabs a{color:var(--mute);text-decoration:none;font-weight:600;padding:8px 0;position:relative}
+.tabs a[aria-current=page]{color:var(--ink)}
+.tabs a[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:var(--grad)}
+.right{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+.status{display:flex;align-items:center;gap:10px;padding:4px 14px 4px 4px;border-radius:999px;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;border:1.5px solid transparent;font-size:12.5px;white-space:nowrap}
+.status .clk{background:var(--grad);color:#fff;border-radius:999px;padding:4px 10px;font:600 12px "JetBrains Mono"}
+.status .clk::before{content:"● ";font-size:9px}
+.btn{border:0;background:#fff;border-radius:999px;padding:8px 14px;min-height:36px;font-weight:700;font-size:12.5px;box-shadow:var(--shadow);cursor:pointer}
+.btn.dark{background:var(--ink);color:#fff}
+@media(max-width:1100px){.top{grid-template-columns:1fr;justify-items:start}.right{justify-content:flex-start;flex-wrap:wrap}.status{white-space:normal}}
+</style>
+<header class="top">
+  <a class="brand" href="../index.html" title="Project page">
+    <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b5b5c"/><stop offset=".55" stop-color="#1d8f87"/><stop offset="1" stop-color="#ff8a6e"/></linearGradient></defs><circle cx="19" cy="19" r="17" fill="none" stroke="url(#lg)" stroke-width="3"/><circle cx="19" cy="19" r="6" fill="url(#lg)"/><g stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"><path d="M19 13V5M19 25v8M13.8 16 6.9 12M24.2 22l6.9 4M13.8 22l-6.9 4M24.2 16l6.9-4"/></g></svg>
+    <span><b>Al Rimal International</b><small>RML · RING TERMINAL · SIX SATELLITES</small></span>
+  </a>
+  <nav class="tabs" aria-label="Views">
+    <a href="#overview" data-v="overview">Overview</a>
+    <a href="#operations" data-v="operations">Operations</a>
+    <a href="#analytics" data-v="analytics">Analytics</a>
+    <a href="#how" data-v="how">How it works</a>
+  </nav>
+  <div class="right">
+    <div class="status"><span class="clk" id="sClock">10:40</span><span id="sText"></span></div>
+    <button class="btn" id="reset">Reset view</button>
+  </div>
+</header>
+
+<main>
+<!-- =================== OPERATIONS =================== -->
+<style>
+.view{display:none;max-width:1720px;margin:0 auto;padding:8px 24px 28px}
+.view.on{display:block}
+.stage{position:relative;height:clamp(580px,calc(100vh - 300px),820px);border-radius:22px;overflow:hidden;background:#f1f4f5}
+.gl{position:absolute;inset:0}
+.gl canvas{display:block;touch-action:none}
+.ovl{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ov{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
+.ov-sat{pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:7px;background:#fff;border-radius:999px;padding:4px 11px 4px 4px;font-size:11.5px;box-shadow:0 6px 18px rgb(16 38 42/.12);margin:-46px 0 0 -40px}
+.ov-sat::after{content:"";position:absolute;left:40px;top:100%;width:1.5px;height:24px;background:linear-gradient(var(--teal2),transparent)}
+.ov-sat small{color:var(--mute);font:10.5px "JetBrains Mono"}
+.sb{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:11px}
+.sb.hot{background:var(--coral)}
+.dots{display:flex;gap:2px}.dots i{width:6px;height:6px;border-radius:50%}
+.ov-center{display:flex;align-items:center;gap:10px;background:linear-gradient(110deg,rgb(11 91 92/.94),rgb(255 138 110/.94));color:#fff;border-radius:16px;padding:6px 14px 6px 6px;margin:-60px 0 0 -30px;box-shadow:0 10px 30px rgb(255 107 74/.25)}
+.ov-center .cn{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgb(255 255 255/.2);font-weight:800;font-size:16px}
+.ov-center b{display:block;font-size:13px}.ov-center small{display:block;font-size:11px;opacity:.92}
+.ov-flight{background:#fff;border-radius:8px;padding:4px 9px;font:500 11px "JetBrains Mono";box-shadow:0 4px 14px rgb(16 38 42/.12);margin:-34px 0 0 -60px}
+.ov-flight .late{color:var(--coral);font-weight:600}
+.ov-main{background:var(--ink);color:#fff;border-radius:10px;padding:6px 11px;font:500 11px "JetBrains Mono";margin:-52px 0 0 -70px;box-shadow:0 8px 20px rgb(0 0 0/.25)}
+.ov-main b{display:block;font-weight:600}.ov-main small{display:block;color:#ffa58f}
+.kpis{position:absolute;top:14px;left:14px;display:grid;grid-template-columns:repeat(4,186px);gap:10px;pointer-events:none}
+.kpi{color:#fff;border-radius:14px;padding:10px 12px 9px;box-shadow:0 10px 26px rgb(11 91 92/.18);position:relative;overflow:hidden;animation:pop .6s both}
+.kpi:nth-child(1){background:linear-gradient(135deg,#0b5b5c,#167a75)}
+.kpi:nth-child(2){background:linear-gradient(135deg,#127470,#2a9d8f);animation-delay:.08s}
+.kpi:nth-child(3){background:linear-gradient(135deg,#38a097,#ee8f70);animation-delay:.16s}
+.kpi:nth-child(4){background:linear-gradient(135deg,#f3936f,#ff6b4a);animation-delay:.24s}
+@keyframes pop{from{opacity:0;transform:translateY(-8px)}}
+.kpi .l{font-size:11px;font-weight:600;opacity:.92}
+.kpi .v{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-top:2px}
+.kpi .v small{font-size:12px;font-weight:500;opacity:.85}
+.kpi .d{font-size:10.5px;opacity:.92}
+.kpi svg{position:absolute;right:8px;top:8px;width:80px;height:42px}
+.kpi svg text{fill:rgb(255 255 255/.8);font-size:8px}
+.kpi .ax{position:absolute;right:10px;bottom:7px;font:9px "JetBrains Mono";opacity:.75}
+.tl{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:5px 5px 5px 16px;box-shadow:var(--shadow)}
+.tl .t{font:600 20px Manrope;letter-spacing:-.01em}
+.tl .live{font:600 10px "JetBrains Mono";color:var(--teal2)}
+.tl .live::before{content:"● "}
+.tl input{width:120px;accent-color:var(--teal)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--ink)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.legend .ln{width:16px;height:3px;border-radius:2px;background:var(--grad)}
+.leg3d{position:absolute;left:14px;top:96px;background:#fff;border-radius:999px;padding:9px 16px;box-shadow:var(--shadow);white-space:nowrap;flex-wrap:nowrap}
+.cams{position:absolute;right:346px;bottom:14px;display:flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+.cams button{border:0;background:none;border-radius:999px;padding:7px 13px;font-weight:600;font-size:12px;cursor:pointer;min-height:34px}
+.cams button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cams .z{width:34px;padding:0;font-size:16px;color:var(--mute)}
+@media(max-width:1500px){.kpis{grid-template-columns:repeat(4,166px)}}
+@media(max-width:1180px){.leg3d{top:186px}}
+@media(max-width:1180px){.kpis{grid-template-columns:repeat(2,166px)}.cams{right:14px}}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));right:14px;gap:8px}.kpi svg,.kpi .ax,.leg3d{display:none}.kpi .v{font-size:22px}.kpi .d{font-size:10px}.ov-sat small{display:none}.stage{height:640px}.cams{bottom:66px}.tl input{display:none}}
+</style>
+<section class="view" id="v-operations">
+  <div class="opsgrid" style="position:relative">
+    <div class="stage" id="stage">
+      <div class="gl" id="gl"></div>
+      <div class="ovl" id="ovl"></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="tl"><span class="t" id="tlT">10:40</span><span class="live" id="tlLive">LIVE</span><input type="range" id="scrub" aria-label="Scrub the simulated time"><button class="btn dark" id="play">▶ Play the plan</button></div>
+      <div class="legend leg3d">
+        <span><i style="background:#0b7a75"></i>boarding</span><span><i style="background:#37a0d6"></i>deboarding</span><span><i style="background:#b8c2c4"></i>turnaround</span><span><i style="background:#ff6b4a"></i>hold tested</span><span><i class="ln"></i>connecting passengers</span>
+      </div>
+      <div class="cams" role="group" aria-label="Camera">
+        <button data-cam="3d" aria-pressed="true">3D</button><button data-cam="top" aria-pressed="false">Top</button><button data-cam="satellite" aria-pressed="false">Satellite</button>
+        <button class="z" id="zOut" aria-label="Zoom out">−</button><button class="z" id="zIn" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+
+    <style>
+    .pass{position:absolute;top:14px;right:14px;width:318px;padding:16px 18px 14px;border-radius:18px;z-index:2}
+    .pass .hd{display:flex;justify-content:space-between;font:600 10px "JetBrains Mono";letter-spacing:.08em}
+    .pass .hd span:first-child{color:var(--teal2)}.pass .hd span:last-child{color:var(--mute)}
+    .pass h2{font-size:17px;margin:8px 0 12px}
+    .route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}
+    .route b{font:500 34px "JetBrains Mono";letter-spacing:-.04em}
+    .route .via{font:10px "JetBrains Mono";color:var(--faint);text-align:center;border-bottom:1px dashed var(--line);padding-bottom:2px}
+    .route small{display:block;font:10.5px "JetBrains Mono";color:var(--mute)}
+    .route .c{color:var(--coral)}
+    .fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:12px 0 2px}
+    .fields span{font:9.5px "JetBrains Mono";color:var(--mute);letter-spacing:.05em}
+    .fields b{display:block;font:500 13px "JetBrains Mono";color:var(--ink);margin-top:2px}
+    .tear{position:relative;border-top:1.5px dashed var(--line);margin:14px -18px}
+    .tear::before,.tear::after{content:"";position:absolute;top:-9px;width:18px;height:18px;border-radius:50%;background:#f1f4f5}
+    .tear::before{left:-9px}.tear::after{right:-9px}
+    .hrow{display:flex;justify-content:space-between;align-items:center}
+    .hrow b{font-size:12.5px}
+    .pill{font:600 11px "JetBrains Mono";padding:4px 10px;border-radius:999px;background:#eef6f5;color:var(--teal)}
+    input.hold{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:none;margin:8px 0 0;cursor:pointer}
+    input.hold::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,#0b5b5c,#ff8a6e var(--p,50%),#e7ecee var(--p,50%))}
+    input.hold::-moz-range-track{height:5px;border-radius:5px;background:linear-gradient(90deg,#0b5b5c,#ff8a6e var(--p,50%),#e7ecee var(--p,50%))}
+    input.hold::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--coral);margin-top:-7.5px;box-shadow:0 2px 8px rgb(255 107 74/.4)}
+    input.hold::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:5px solid var(--coral)}
+    .ticks{display:flex;justify-content:space-between;font:9.5px "JetBrains Mono";color:var(--faint)}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
+    .two span{font-size:11px;color:var(--mute)}
+    .two b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+    .two b small{font-size:13px;color:var(--mute);font-weight:500}
+    .two em{font-style:normal;font-size:11px;color:var(--coral)}
+    .two em.m{color:var(--mute)}
+    .bars{display:flex;align-items:stretch;gap:1.5px;height:30px;margin-top:10px}
+    .bars i{flex:1;background:var(--ink);border-radius:1px}
+    .bars i.c{background:var(--coral)}
+    .bars i.n{flex:.45}
+    .bcap{display:flex;justify-content:space-between;font:9.5px "JetBrains Mono";color:var(--faint);margin-top:4px}
+    .useb{width:100%;margin-top:10px}
+    @media(max-width:1180px){.pass{position:relative;top:auto;right:auto;width:auto;margin:14px 0 0}.pass .tear::before,.pass .tear::after{background:var(--bg)}}
+    </style>
+    <aside class="card pass" id="pass">
+      <div class="hd"><span>TEST A DECISION</span><span>CONNECTION PASS</span></div>
+      <h2 id="pTitle">Hold ZF 322 for late connections?</h2>
+      <div class="route">
+        <div><b>BOM</b><small class="c">ZF 168 · +25 min</small></div>
+        <div class="via">via RML</div>
+        <div style="text-align:right"><b>LIS</b><small>ZF 322 · Lisbon</small></div>
+      </div>
+      <div class="fields"><span>FLIGHT<b>ZF 322</b></span><span>STAND<b>B33</b></span><span>STD<b id="pStd">11:05</b></span><span>PAX<b id="pPax" style="color:var(--coral)">38</b></span></div>
+      <div class="tear"></div>
+      <div class="hrow"><b>Hold the departure</b><span class="pill" id="pHold"></span></div>
+      <input type="range" class="hold" id="hold" min="0" max="30" step="1" aria-label="Minutes to hold ZF 322">
+      <div class="ticks"><span>on time</span><span>+10</span><span>+20</span><span>+30</span></div>
+      <div class="two">
+        <div><span>Connections kept</span><b id="pMade"></b><em id="pLeft"></em></div>
+        <div><span>Cost of the choice</span><b id="pCost"></b><em class="m" id="pOn"></em></div>
+      </div>
+      <svg id="cCost" height="112" role="img" aria-label="Cost by hold time" style="width:100%;display:block"></svg>
+      <div class="legend" style="font-size:10.5px;margin-top:2px"><span><i style="background:var(--ink);height:2px;width:14px;border-radius:0"></i>Total</span><span><i style="background:#ffc2b3"></i>Missed connections</span><span><i style="background:var(--teal2)"></i>Delay cost</span></div>
+      <div class="bars" id="barcode" aria-hidden="true"></div>
+      <div class="bcap"><span>one bar per passenger</span><span id="bTxt"></span></div>
+      <button class="btn dark useb" id="useBest"></button>
+    </aside>
+  </div>
+
+  <style>
+  .lower{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1.3fr);gap:22px;margin-top:16px;padding:18px 20px}
+  @media(max-width:1180px){.lower{grid-template-columns:minmax(0,1fr)}}
+  .lh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .lh h3{font-size:15px}
+  .mini{font:10.5px "JetBrains Mono";color:var(--mute)}
+  .board{border-radius:16px;padding:12px 14px;color:#fff;background:linear-gradient(115deg,#0b5b5c,#1d8f87 55%,#ff8a6e)}
+  .board table{width:100%;border-collapse:separate;border-spacing:0 3px;margin-top:6px}
+  .board th{font:500 9.5px "JetBrains Mono";text-align:left;opacity:.8;letter-spacing:.06em;padding:0 2px}
+  .board td{padding:0 2px;white-space:nowrap}
+  .flap{display:inline-flex;gap:1px}
+  .flap i{display:inline-grid;place-items:center;width:10.5px;height:18px;background:rgb(6 30 31/.5);border-radius:2px;font:600 10px "JetBrains Mono";font-style:normal;position:relative;overflow:hidden}
+  .flap i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgb(0 0 0/.3)}
+  .flap i.f{animation:flip .45s ease-out}
+  @keyframes flip{0%{transform:rotateX(90deg);background:rgb(6 30 31/.9)}100%{transform:none}}
+  tr.me .flap i{background:#fff;color:var(--coral)}
+  tr.me .flap i::after{background:rgb(0 0 0/.06)}
+  tr.me td:nth-child(5) .flap i{background:var(--coral);color:#fff}
+  </style>
+  <div class="card lower">
+    <div>
+      <div class="lh"><h3>Connection · ZF 168 → ZF 322</h3><span class="mini" id="cMeta"></span></div>
+      <div class="lh" style="margin-top:2px"><span class="sub">Passengers at gate B33 · cumulative, projected from live positions</span><span class="legend" style="font-size:10.5px"><span><i style="background:var(--teal2)"></i>boards</span><span><i style="background:var(--coral)"></i>misses the flight</span></span></div>
+      <svg id="cGate" height="190" role="img" aria-label="Passengers reaching gate B33 over time" style="width:100%;display:block;margin-top:6px"></svg>
+    </div>
+    <div>
+      <div class="lh"><h3>The delay dies out</h3><span class="mini" id="dMeta"></span></div>
+      <div class="lh" style="margin-top:2px"><span class="sub">Spare minutes in each turnaround absorb the hold</span><span class="legend" style="font-size:10.5px"><span><i style="background:#dfe6e7;border-radius:2px"></i>received</span><span><i style="background:var(--ink);border-radius:2px"></i>passed on</span></span></div>
+      <svg id="cKnock" height="190" role="img" aria-label="Delay passed along the aircraft's next flights" style="width:100%;display:block;margin-top:6px"></svg>
+    </div>
+    <div class="board scroll">
+      <div class="lh"><h3 style="color:#fff">Departures</h3><span class="mini" style="color:#fff;opacity:.85">next 30 min · all satellites</span></div>
+      <table><thead><tr><th>TIME</th><th>FLIGHT</th><th>TO</th><th>STAND</th><th>STATUS</th><th>DEPARTS IN</th></tr></thead><tbody id="board"></tbody></table>
+    </div>
+  </div>
+  <p class="mini" style="text-align:right;margin:10px 4px 0">● Concept dashboard. Every figure is read from one model (model.js) over one data file (data.js). Fictional airport, airlines and data.</p>
+</section>
+
+<!-- =================== OVERVIEW =================== -->
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 14px}
+.seg{display:flex;flex-wrap:wrap;background:#fff;border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+.seg button{border:0;background:none;border-radius:999px;padding:7px 14px;font-weight:600;font-size:12.5px;cursor:pointer;color:var(--mute);min-height:34px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.range{margin-inline-start:auto;font:11.5px "JetBrains Mono";color:var(--mute)}
+.range::before{content:"● ";color:var(--teal2)}
+.ovgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1fr);gap:16px}
+.tile{padding:16px 18px}
+.tile .big{font-size:30px;font-weight:600;letter-spacing:-.02em;margin-top:4px}
+.tile .big small{font-size:12px;color:var(--mute);font-weight:500;margin-inline-start:6px}
+.tile svg{width:100%;display:block;margin-top:6px}
+.map{grid-row:span 2;padding:16px 18px;position:relative}
+.map svg{width:100%;height:auto;display:block}
+.span1{grid-column:1}.span3{grid-column:3}
+@media(max-width:1180px){.ovgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map{grid-column:1/-1;grid-row:auto;order:-1}.span1,.span3{grid-column:auto}}
+@media(max-width:700px){.ovgrid{grid-template-columns:minmax(0,1fr)}.map .legend{position:static!important;margin-top:8px}}
+.matrix{display:grid;grid-template-columns:22px repeat(6,minmax(0,1fr));gap:3px;margin-top:10px;font:10px "JetBrains Mono"}
+.matrix span{display:grid;place-items:center;height:30px;border-radius:5px;color:var(--mute)}
+.matrix .c{color:#fff;font-weight:600}
+.sbar{display:grid;grid-template-columns:24px minmax(0,1fr) 46px;align-items:center;gap:8px;margin-top:10px;font-size:12px}
+.sbar .tr{height:10px;background:#eef2f3;border-radius:5px;position:relative}
+.sbar .tr i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:linear-gradient(90deg,#0b5b5c,#1d8f87)}
+.sbar .tr i.low{background:linear-gradient(90deg,#f3936f,#ff6b4a)}
+.sbar .tr b{position:absolute;top:-4px;bottom:-4px;width:1.5px;background:var(--ink)}
+.sbar em{font:600 11px "JetBrains Mono";font-style:normal;text-align:right}
+</style>
+<section class="view" id="v-overview">
+  <div class="filters">
+    <div class="seg" id="fPeriod"><button data-v="today" aria-pressed="false">Today</button><button data-v="week" aria-pressed="false">This week</button><button data-v="month" aria-pressed="true">4 weeks</button></div>
+    <div class="seg" id="fAir"><button data-v="all" aria-pressed="true">All airlines</button><button data-v="ZF" aria-pressed="false">Zafira Air</button><button data-v="AU" aria-pressed="false">Aurelle Air</button><button data-v="TV" aria-pressed="false">Talvane</button></div>
+    <span class="range" id="oRange"></span>
+  </div>
+  <div class="ovgrid">
+    <div class="card tile span1"><div class="ttl">On-time departures</div><div class="sub">within 15 min · target 90%</div><div class="big" id="oOt"></div><svg id="oOtC" height="120"></svg></div>
+    <div class="card map"><div class="ttl">Airside now</div><div class="mini" id="mapSub"></div><svg id="map" viewBox="0 0 760 560" role="img" aria-label="Top-down map of the airside"></svg>
+      <div class="legend" style="position:absolute;left:22px;bottom:18px;flex-direction:column;gap:3px;font-size:11px"><span><i style="background:#0b7a75"></i>boarding</span><span><i style="background:#37a0d6"></i>deboarding</span><span><i style="background:#b8c2c4"></i>turnaround</span><span><i style="background:#ff6b4a"></i>hold tested</span><span><i style="background:#e6b35a"></i>satellite under 90% on time</span><span><i class="ln"></i>connecting passengers</span></div></div>
+    <div class="card tile span3"><div class="ttl">Stands in use, daily average</div><div class="sub">out of 30 stands</div><div class="big" id="oSt"></div><svg id="oStC" height="120"></svg></div>
+    <div class="card tile span1"><div class="ttl">Missed connections</div><div class="sub">passengers who missed their onward flight</div><div class="big" id="oMc"></div><svg id="oMcC" height="120"></svg></div>
+    <div class="card tile span3"><div class="ttl">Departures</div><div class="sub" id="oDpS">per day</div><div class="big" id="oDp"></div><svg id="oDpC" height="120"></svg></div>
+    <div class="card tile span1"><div class="ttl">On-time by satellite</div><div class="sub">departures within 15 min · target 90%</div><div id="oBySat"></div></div>
+    <div class="card tile"><div class="lh"><div><div class="ttl">Transfer passengers</div><div class="sub">changing planes at RML</div></div><span class="legend" style="font-size:11px"><span><i style="background:var(--teal2)"></i>per period</span><span><i style="background:var(--faint);height:2px;border-radius:0"></i>prior 4-week average</span></span></div><div class="big" id="oTr"></div><svg id="oTrC" height="130"></svg></div>
+    <div class="card tile span3"><div class="ttl">Transfers between satellites</div><div class="sub">arriving at (rows) → leaving from (columns)</div><div class="matrix" id="oMx"></div></div>
+  </div>
+</section>
+
+<!-- =================== ANALYTICS =================== -->
+<style>
+.angrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1fr);gap:16px}
+.angrid .tall{grid-row:span 2}
+.key{font:600 10.5px Manrope;padding:4px 10px;border-radius:999px;background:var(--grad);color:#fff}
+.huge{font-size:50px;font-weight:300;letter-spacing:-.03em;line-height:1}
+.find{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin:14px 0 18px}
+.caps{font:600 10px "JetBrains Mono";letter-spacing:.08em;color:var(--mute);margin:16px 0 6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cause{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 46px;gap:10px;align-items:center;margin:7px 0;font-size:12px}
+.cause small{display:block;font:9.5px "JetBrains Mono";color:var(--faint)}
+.cause .tr{height:7px;background:#eef2f3;border-radius:4px;position:relative}
+.cause .tr i{position:absolute;top:0;bottom:0;border-radius:4px}
+.cause em{font:600 11.5px "JetBrains Mono";font-style:normal;text-align:right}
+.arcs{position:relative;height:440px;overflow:hidden;padding:0}
+.arcs .gl{border-radius:18px;overflow:hidden}
+.arcs .hd{position:absolute;left:14px;top:14px;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:var(--shadow)}
+.arcs .lg{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:var(--shadow);font-size:11px}
+.ov-a{background:#fff;border-radius:8px;padding:3px 8px;font:600 10.5px "JetBrains Mono";box-shadow:0 4px 12px rgb(16 38 42/.12);translate:-50% -100%}
+.ov-a.hot{border:1.5px solid var(--coral);font:500 11px Manrope}
+.heat{display:grid;grid-template-columns:22px repeat(17,minmax(0,1fr)) 50px;gap:3px;margin-top:10px;font:9.5px "JetBrains Mono"}
+.heat span{display:grid;place-items:center;height:26px;border-radius:4px;color:var(--ink)}
+.heat .h{height:auto;color:var(--faint)}
+.heat .on{outline:2px solid var(--coral);outline-offset:-1px}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.stat3 b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
+.stat3 span{font-size:11px;color:var(--mute)}
+.sweet{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:center;margin:6px 0;font:10.5px "JetBrains Mono";color:var(--mute)}
+.sweet .tr{height:16px;background:#eef2f3;border-radius:8px;position:relative}
+.sweet .tr i{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--grad);color:#fff;font-size:10px;font-style:normal;display:grid;place-items:center;white-space:nowrap}
+@media(max-width:1180px){.angrid{grid-template-columns:minmax(0,1fr)}.angrid .tall{grid-row:auto}.heat{overflow-x:auto}}
+</style>
+<section class="view" id="v-analytics">
+  <div class="filters">
+    <div class="seg" id="aAir"><button data-v="all" aria-pressed="true">All airlines</button><button data-v="ZF" aria-pressed="false">Zafira Air</button><button data-v="AU" aria-pressed="false">Aurelle Air</button><button data-v="TV" aria-pressed="false">Talvane</button></div>
+    <span class="range" id="aRange"></span>
+  </div>
+  <div class="angrid">
+    <div class="card tile tall">
+      <div class="lh"><div><div class="ttl">Delays travel, then fade</div><div class="sub">4 weeks · delay minutes at departure</div></div><span class="key">Key finding</span></div>
+      <div class="find"><span class="huge" id="aPct"></span><span style="font-size:13px">of all delay minutes were <b>inherited</b>: the aircraft was already late from its previous rotation.</span></div>
+      <div class="caps"><span>WHERE DELAY COMES FROM</span><span class="legend" style="font:500 10.5px Manrope;letter-spacing:0"><span><i style="background:#ff8a6e"></i>inherited</span><span><i style="background:var(--teal)"></i>created here</span></span></div>
+      <div id="aCauses"></div>
+      <div class="caps" style="margin-top:22px"><span>WHAT A DELAY PASSES ON</span></div>
+      <div class="sub">Share of first delays of 10 min or more that the same aircraft still carries, rotation after rotation</div>
+      <svg id="aPass" height="210" style="width:100%;display:block;margin-top:8px"></svg>
+      <div class="legend" style="font-size:10.5px;margin-top:4px"><span><i style="background:var(--teal)"></i>first delay</span><span><i style="background:#ff8a6e"></i>passed on</span><span><i style="border:1.5px dashed var(--faint);background:none;border-radius:2px"></i>absorbed by the turnaround</span><span><i style="background:#f4a340"></i>today, ZF 322</span></div>
+      <p class="sub" id="aPassNote" style="margin-top:10px"></p>
+    </div>
+    <div class="card arcs">
+      <div class="gl" id="gl2"></div><div class="ovl" id="ovl2"></div>
+      <div class="hd"><div class="ttl">Transfers and delay, by satellite</div><div class="sub">4 weeks · drawn in the airport · drag to orbit</div></div>
+      <div class="lg legend" style="flex-direction:column;gap:3px"><span><i class="ln"></i>arc width: transfers between two satellites</span><span><i style="background:var(--teal)"></i>delay minutes created here</span><span><i style="background:#ff8a6e"></i>inherited</span></div>
+    </div>
+    <div class="card tile">
+      <div class="ttl">Holding for connections</div><div class="sub">4 weeks · one dot per hold, sized by passengers at risk</div>
+      <div class="stat3" id="aStats"></div>
+      <svg id="aScatter" height="190" style="width:100%;display:block;margin-top:8px"></svg>
+      <div class="caps"><span>SWEET SPOT, BY PASSENGERS AT RISK</span></div>
+      <div id="aSweet"></div>
+      <p class="mini" id="aNet" style="margin:8px 0 0"></p>
+    </div>
+    <div class="card tile">
+      <div class="ttl">On-time by satellite and hour</div><div class="sub">4 weeks · departures within 15 min · darker is later</div>
+      <div class="heat" id="aHeat"></div>
+    </div>
+    <div class="card tile">
+      <div class="ttl">Missed connections and holds</div><div class="sub">per day, 4 weeks · each on its own scale</div>
+      <svg id="aDaily" height="200" style="width:100%;display:block;margin-top:8px"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- =================== HOW IT WORKS =================== -->
+<style>
+.how{max-width:1100px;margin:0 auto}
+.how h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.02em;margin:18px 0 10px}
+.lead{font-size:16.5px;color:var(--mute);max-width:70ch;line-height:1.6}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps .card{padding:18px}
+.steps b{display:block;font-size:30px;font-weight:600;margin:6px 0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.formula{font:13.5px/1.9 "JetBrains Mono";background:#fff;border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);overflow-x:auto;white-space:pre}
+</style>
+<section class="view" id="v-how">
+  <div class="how">
+    <h1 id="wTitle">Why hold for 15 minutes?</h1>
+    <p class="lead">Holding a flight is a trade. Every minute costs money for sure. Every minute also lets a few more connecting passengers reach the gate, and each one left behind costs far more than a minute of delay. The best hold is where one more minute stops paying for itself.</p>
+    <div class="steps">
+      <div class="card"><div class="ttl">A minute of hold costs</div><b id="wMin"></b><p class="sub" id="wMinS"></p></div>
+      <div class="card"><div class="ttl">A missed connection costs</div><b id="wPax"></b><p class="sub">Rebooking on tomorrow's flight, a hotel night, meals, and a passenger who remembers it.</p></div>
+      <div class="card"><div class="ttl">So the best hold is</div><b id="wBest"></b><p class="sub" id="wBestS"></p></div>
+    </div>
+    <div class="card tile">
+      <div class="ttl">What each extra minute buys, and what it costs</div>
+      <p class="sub">Coral: value of the passengers saved in that minute. Teal: cost of holding that minute. When teal stays taller than coral, stop waiting. The small coral bump after the best hold is one last straggler: worth the money, but the minutes of waiting to reach them cost more in total.</p>
+      <svg id="wMarg" height="240" style="width:100%;display:block"></svg>
+    </div>
+    <h2 style="margin:28px 0 10px;font-size:22px">The whole model in four lines</h2>
+    <div class="formula" id="wFormula"></div>
+    <h2 style="margin:28px 0 10px;font-size:22px">One source for every number</h2>
+    <p class="lead">No panel calculates on its own. Every figure, from the KPI cards to the split-flap board, is asked of one model file (model.js) reading one data file (data.js). That is the idea behind a semantic layer: when two screens show the same KPI they cannot disagree, because neither of them computes it. Fork the repo, change data.js, and every view follows.</p>
+  </div>
+</section>
+</main>
+
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
