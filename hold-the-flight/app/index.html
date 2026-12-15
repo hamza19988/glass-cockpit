@@ -187,7 +187,7 @@ svg .lbl{font:600 11px Manrope;fill:var(--ink)}
       <div class="ttl">Make it real: this part needs an API</div>
       <p class="sub" style="margin:6px 0 0">Right now every agent runs in your browser on the same model as the rest of the dashboard, so the numbers are exact but no AI is thinking. To run real agents:</p>
       <ol>
-        <li><b>An AI model API.</b> The repo ships <code>api/recommend.js</code>, a serverless function that calls the Claude API: the orchestrator plans, specialist agents run in parallel, a synthesizer writes the decision.</li>
+        <li><b>An AI model API.</b> The source code includes <code>api/recommend.js</code>, a serverless function that calls the Claude API: the orchestrator plans, specialist agents run in parallel, a synthesizer writes the decision.</li>
         <li><b>A key, kept on the server.</b> In Vercel → Settings → Environment Variables, add <code>ANTHROPIC_API_KEY</code>. Never put a key in the browser.</li>
         <li><b>Live data feeds.</b> Swap <code>data.js</code> for real sources: flight ops (on-block times), passenger connection lists, gate positions, crew rotations, ATC slots.</li>
         <li><b>Events for follow mode.</b> A webhook or WebSocket from flight ops tells the monitor agent when something moves, so the network re-plans on its own.</li>
@@ -522,7 +522,7 @@ ANTHROPIC_MODEL   = claude-sonnet-5-5</pre>
     <h2 style="margin:28px 0 10px;font-size:22px">The whole model in four lines</h2>
     <div class="formula" id="wFormula"></div>
     <h2 style="margin:28px 0 10px;font-size:22px">One source for every number</h2>
-    <p class="lead">No panel calculates on its own. Every figure, from the KPI cards to the split-flap board, is asked of one model file (model.js) reading one data file (data.js). That is the idea behind a semantic layer: when two screens show the same KPI they cannot disagree, because neither of them computes it. Fork the repo, change data.js, and every view follows.</p>
+    <p class="lead">No panel calculates on its own. Every figure, from the KPI cards to the split-flap board, is asked of one model file (model.js) reading one data file (data.js). That is the idea behind a semantic layer: when two screens show the same KPI they cannot disagree, because neither of them computes it. Change data.js and every view follows.</p>
   </div>
 </section>
 </main>

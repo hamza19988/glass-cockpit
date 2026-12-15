@@ -282,7 +282,7 @@ export function initCopilot(ctx) {
       $("aiMode").classList.add("live");
     } catch (e) {
       out.classList.add("err");
-      out.textContent = `Not connected: ${e.message}.\nThis preview has no server. Deploy the repo on Vercel and add ANTHROPIC_API_KEY to switch from demo agents to live ones.`;
+      out.textContent = `Not connected: ${e.message}.\nThis preview has no server. Deploy the project on Vercel and add ANTHROPIC_API_KEY to switch from demo agents to live ones.`;
     }
   }
 
